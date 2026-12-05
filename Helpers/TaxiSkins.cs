@@ -25,6 +25,11 @@ namespace YellowTaxiAP.Helpers
         public static bool CustomTaxiTextureLoaded;
         public static Texture2D CustomTaxiTexture;
 
+        // These ones are only saved so that the menu can access them for the Taxi AP logo
+        public static Texture GoldenOrangeTaxiTexture;
+        public static Texture BluePrototypeTaxiTexture;
+        public static Texture PinkSkeletonTaxiTexture;
+
         public static bool TaxiSkinDoesntNeedReloading;
 
         public static Material TaxiLocalGhost;

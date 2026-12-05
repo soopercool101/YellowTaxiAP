@@ -92,6 +92,12 @@ namespace YellowTaxiAP.Helpers
                     Water = Object.FindFirstObjectByType<WaterScript>().gameObject;
                     Water.SetActive(false);
                     Object.DontDestroyOnLoad(Water);
+
+                    // Taxi skins for use in the title menu
+                    var player = Object.FindFirstObjectByType<PlayerScript>(FindObjectsInactive.Include);
+                    TaxiSkins.BluePrototypeTaxiTexture = player.taxiPrototypeSkinInvincibleAnimationTextures[3];
+                    TaxiSkins.GoldenOrangeTaxiTexture = player.taxiInvincibleAnimationGoldenTextures[4];
+                    TaxiSkins.PinkSkeletonTaxiTexture = player.taxiInvincibleAnimationBonesTextures[4];
                     break;
                 // Traffic in Maurizio's City is a superset of Pizza Time, so can take all the taxi skins needed from here
                 case (int)Levels.Index.level_City:

@@ -17,6 +17,7 @@ namespace YellowTaxiAP.Managers
             On.MenuV2Script.GotoLabConditionGet += GotoLabConditionGet_AP;
             On.MenuV2Script._PauseMenuDefineVoiceIndexes += MenuV2Script__PauseMenuDefineVoiceIndexes;
             On.MenuV2Script.MenuSelection += MenuV2Script_MenuSelection;
+            On.MenuV2Script.Awake += MenuV2Script_Awake;
             On.MenuV2Script.Update += MenuV2Script_Update;
             On.MenuV2Element.Awake += MenuV2Element_Awake;
             On.MenuV2TitleScript.Start += MenuV2TitleScript_Start;
@@ -45,6 +46,41 @@ namespace YellowTaxiAP.Managers
             On.CameraGame.UpdateRenderTextureToSettingsResolution += CameraGame_UpdateRenderTextureToSettingsResolution;
 
             On.IntroMasterScript.Awake += IntroMasterScript_Awake;
+        }
+
+        private void MenuV2Script_Awake(On.MenuV2Script.orig_Awake orig, MenuV2Script self)
+        {
+            orig(self);
+
+            if (self.isPauseMenu)
+                return;
+
+            // Taxis. There are *so many* of them, what if I made them into an AP logo?
+            // There are 17 total taxis in the scene, the first four of which are already present on the unused multiplayer menu
+            Plugin.Log($"LeftTaxi: {self.taxiSpringsToRotate[0].parent.parent.position}", true);
+            self.taxiSpringsToRotate[0].parent.parent.position = new Vector3(-477, 10.4f, -155f);
+            var topTaxi = self.taxiSpringsToRotate[1].parent.parent.gameObject;
+            topTaxi.GetComponent<MeshRenderer>().material.mainTexture = TaxiSkins.RegularCars[4];
+            Plugin.Log($"TopTaxi: {topTaxi.transform.position}", true);
+            topTaxi.transform.position = new Vector3(-482, 10.4f, -160.0f);
+            var bottomTaxi = self.taxiSpringsToRotate[2].parent.parent.gameObject;
+            bottomTaxi.GetComponent<MeshRenderer>().material.mainTexture = TaxiSkins.GoldenOrangeTaxiTexture;
+            Plugin.Log($"BottomTaxi: {bottomTaxi.transform.position}", true);
+            bottomTaxi.transform.position = new Vector3(-488, 10.4f, -145.0f);
+            var lowerRightTaxi = self.taxiSpringsToRotate[3].parent.parent.gameObject;
+            lowerRightTaxi.transform.position = new Vector3(-492, 10.4f, -150.0f);
+            lowerRightTaxi.GetComponent<MeshRenderer>().material.mainTexture = TaxiSkins.PinkSkeletonTaxiTexture;
+            var upperRightTaxi = self.taxiSpringsToRotate[6].parent.parent.gameObject;
+            upperRightTaxi.GetComponent<BounceScript>().baseScale = new Vector3(2, 2, 2); // Other taxis are small compared to the multiplayer menu ones
+            upperRightTaxi.transform.parent = bottomTaxi.transform.parent;
+            upperRightTaxi.transform.position = new Vector3(-490, 10.6f, -156.0f);
+            upperRightTaxi.GetComponent<MeshRenderer>().material.mainTexture = TaxiSkins.PoliceCarCorruptedTexture;
+            var lowerLeftTaxi = self.taxiSpringsToRotate[10].parent.parent.gameObject;
+            lowerLeftTaxi.GetComponent<BounceScript>().baseScale = new Vector3(2, 2, 2); // Other taxis are small compared to the multiplayer menu ones
+            lowerLeftTaxi.transform.parent = bottomTaxi.transform.parent;
+            lowerLeftTaxi.transform.position = new Vector3(-480, 10.6f, -149.0f);
+            lowerLeftTaxi.transform.Rotate(0, 0, 20);
+            lowerLeftTaxi.GetComponent<MeshRenderer>().material.mainTexture = TaxiSkins.BluePrototypeTaxiTexture;
         }
 
         private void MenuV2Script_RotateTaxiSprings(On.MenuV2Script.orig_RotateTaxiSprings orig, MenuV2Script self)
