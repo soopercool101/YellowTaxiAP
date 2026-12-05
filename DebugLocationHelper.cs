@@ -1370,7 +1370,7 @@ namespace YellowTaxiAP
             { "Granny's Island - Coin Bag on Brown Cliffside Cabin", "X1/J1/GP" },
             { "Granny's Island - Coin Bag on Green Cliffside Cabin", "X1/J1/GP" },
             { "Pizza Oven - Gear", "B1 & X1/J1 | X2+NSAR+GP+J1 | X3+J1" },
-            { "Morio's Lab - Coin on Second Floor After Pizza Time Portal #3", "X1/FGU" },
+            { "Morio's Lab - Coin on Second Floor After Pizza Time Portal #3", "X2/FGU" },
             { "Ice Cream Truck - Gear - Lower Path in Bomb Block", $"X1/J1 | {{{GetDescription(nameof(HubIceCreamTruckHighGround))}}}" },
         };
 
@@ -9298,7 +9298,7 @@ namespace YellowTaxiAP
                     new RegionConnection(MoriosLabThirdFloorWrenchesMiddle, "X2/B1 & FGU"),
                     new RegionConnection(MoriosLabThirdFloorWrenchesUpper, "X2/B1 & FGU"),
                     new RegionConnection(MoriosLabThirdFloorGearWrench, "X2/B1 & FGU"),
-                    new RegionConnection(MoriosLabSecondFloorShortcutPipe, "X1"),
+                    new RegionConnection(MoriosLabSecondFloorShortcutPipe, "X2 | X1+B1"),
                     new RegionConnection(MoriosLabFifthFloorCrashTestArea, "X3+OS+FGU"),
                     new RegionConnection(MoriosLabMiddleFloorsGoldenPropeller, "FGU+B1+Spike"),
                     new RegionConnection(MoriosLabMoriosRoomInsideJump, $"MorioHat+B1"),
@@ -10643,7 +10643,7 @@ namespace YellowTaxiAP
                 [
                     new RegionConnection(MauriziosCityFloatingOrangeBlockBunny, "NOS+B2+J2 | X1+B2 & X2/J1 | X3+B1"),
                     new RegionConnection(MauriziosCityFloatingOrangeBlockCloserCoins, "X2+J1"),
-                    new RegionConnection(MauriziosCityFloatingOrangeBlockCoins, "X1/NOS/OS & B1 | X1+OS+J1"),
+                    new RegionConnection(MauriziosCityFloatingOrangeBlockCoins, "X1/NOS/OS & B1 | X2+OS+J1"),
                     new RegionConnection(MauriziosCityMaurizioBuildingLower, "B1 | X1+J1"),
                 ]
             },
@@ -10968,7 +10968,7 @@ namespace YellowTaxiAP
             {
                 GetDescription(nameof(MoriosMindLeftPathHigherGround)),
                 [
-                    new RegionConnection(MoriosMindLeftPathHighestGround, "B2 & X1/J1 | X1+B1 & X3/J1"),
+                    new RegionConnection(MoriosMindLeftPathHighestGround, "B2 & X1/J1 | X1+B1 & X3/J1 & X2/NoLasers"),
                     new RegionConnection(MoriosMindLeftPath),
                 ]
             },
