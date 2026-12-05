@@ -57,15 +57,12 @@ namespace YellowTaxiAP.Managers
 
             // Taxis. There are *so many* of them, what if I made them into an AP logo?
             // There are 17 total taxis in the scene, the first four of which are already present on the unused multiplayer menu
-            Plugin.Log($"LeftTaxi: {self.taxiSpringsToRotate[0].parent.parent.position}", true);
             self.taxiSpringsToRotate[0].parent.parent.position = new Vector3(-477, 10.4f, -155f);
             var topTaxi = self.taxiSpringsToRotate[1].parent.parent.gameObject;
             topTaxi.GetComponent<MeshRenderer>().material.mainTexture = TaxiSkins.RegularCars[4];
-            Plugin.Log($"TopTaxi: {topTaxi.transform.position}", true);
             topTaxi.transform.position = new Vector3(-482, 10.4f, -160.0f);
             var bottomTaxi = self.taxiSpringsToRotate[2].parent.parent.gameObject;
             bottomTaxi.GetComponent<MeshRenderer>().material.mainTexture = TaxiSkins.GoldenOrangeTaxiTexture;
-            Plugin.Log($"BottomTaxi: {bottomTaxi.transform.position}", true);
             bottomTaxi.transform.position = new Vector3(-488, 10.4f, -145.0f);
             var lowerRightTaxi = self.taxiSpringsToRotate[3].parent.parent.gameObject;
             lowerRightTaxi.transform.position = new Vector3(-492, 10.4f, -150.0f);
@@ -81,6 +78,26 @@ namespace YellowTaxiAP.Managers
             lowerLeftTaxi.transform.position = new Vector3(-480, 10.6f, -149.0f);
             lowerLeftTaxi.transform.Rotate(0, 0, 20);
             lowerLeftTaxi.GetComponent<MeshRenderer>().material.mainTexture = TaxiSkins.BluePrototypeTaxiTexture;
+
+            // More decorations, the multiplayer menu feels unfinished otherwise
+            var moaiHead = GameObject.Find("Mohai Morio");
+            moaiHead.transform.parent = bottomTaxi.transform.parent;
+            moaiHead.transform.position = new Vector3(-595.2f, -4.3f, -160.3f);
+            moaiHead.transform.localScale = new Vector3(3, 4, 3);
+            moaiHead.transform.Rotate(40, -90, 0);
+
+            var morio = GameObject.Find("ModelScienziato");
+            morio.transform.parent = bottomTaxi.transform.parent;
+            morio.transform.position = new Vector3(-449.6f, 5f, -185.5f);
+            morio.transform.rotation = Quaternion.identity;
+            morio.transform.Rotate(0, -140, 0);
+            morio.GetComponent<BounceScript>().baseScale = new Vector3(2, 2, 2);
+
+            var gear = GameObject.Find("Gear");
+            gear.transform.parent = bottomTaxi.transform.parent;
+            gear.transform.position = new Vector3(-544.22f, 7.9f, -178.5f);
+            gear.transform.localScale = new Vector3(1.3f, 1.1f, 1.3f);
+            gear.transform.Rotate(0, -90, 0);
         }
 
         private void MenuV2Script_RotateTaxiSprings(On.MenuV2Script.orig_RotateTaxiSprings orig, MenuV2Script self)
