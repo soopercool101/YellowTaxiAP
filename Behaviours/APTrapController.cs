@@ -1263,7 +1263,7 @@ namespace YellowTaxiAP.Behaviours
     public class DebugLevelTrap : Trap
     {
         public override string Name => "Debug Level Trap";
-        public override bool ExtraActivationRequirements => !Plugin.IsInDebugScene;
+        public override bool ExtraActivationRequirements => !Plugin.IsInDebugScene && !CutsceneTrap.Instance;
 
         public static Tuple<string, LevelId, WarpInfo> ReturnData;
         public static WarpInfo PreviousQueuedSubwarp;
