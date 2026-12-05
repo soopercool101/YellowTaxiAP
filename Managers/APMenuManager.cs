@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using YellowTaxiAP.Archipelago;
 using YellowTaxiAP.Behaviours;
+using YellowTaxiAP.Helpers;
 using Object = UnityEngine.Object;
 
 namespace YellowTaxiAP.Managers
@@ -24,7 +25,9 @@ namespace YellowTaxiAP.Managers
             On.MenuV2Script._SelectPauseMenu += MenuV2Script__SelectPauseMenu;
             On.MenuV2Script._BackToPauseMenu += MenuV2Script__BackToPauseMenu;
             On.MenuV2Script.VoicesUpdate += MenuV2Script_VoicesUpdate;
-
+            On.MenuV2CameraController.Start += MenuV2CameraController_Start;
+            On.MenuV2CameraController.FixedUpdate += MenuV2CameraController_FixedUpdate;
+            On.MenuV2Script.RotateTaxiSprings += MenuV2Script_RotateTaxiSprings;
             On.MenuV2Script.PauseMenuVoicesStringsGet += MenuV2Script_PauseMenuVoicesStringsGet;
 
             On.MenuV2PhotoModeController.Update += MenuV2PhotoModeController_Update;
@@ -42,22 +45,46 @@ namespace YellowTaxiAP.Managers
             On.CameraGame.UpdateRenderTextureToSettingsResolution += CameraGame_UpdateRenderTextureToSettingsResolution;
 
             On.IntroMasterScript.Awake += IntroMasterScript_Awake;
-            On.IntroMasterScript.Update += IntroMasterScript_Update;
         }
 
-        private void IntroMasterScript_Update(On.IntroMasterScript.orig_Update orig, IntroMasterScript self)
+        private void MenuV2Script_RotateTaxiSprings(On.MenuV2Script.orig_RotateTaxiSprings orig, MenuV2Script self)
         {
-            if (self.panikIntroHolder.activeSelf)
+            // Rotate automatically
+            self.taxiSpringRotation -= Time.deltaTime * 3;
+            if (self.taxiSpringRotation <= 0f)
             {
-                self.introPanikCanSkip = true;
+                self.taxiSpringRotation = 0.25f;
+                for (int index = 0; index < self.taxiSpringsToRotate.Length; ++index)
+                {
+                    self.taxiSpringsToRotate[index].Rotate(new Vector3(1, 0, 0), -15f, Space.Self);
+                }
+            }
+        }
+
+        private void MenuV2CameraController_FixedUpdate(On.MenuV2CameraController.orig_FixedUpdate orig, MenuV2CameraController self)
+        {
+            // Do nothing. Keep the one camera location
+        }
+
+        private void MenuV2CameraController_Start(On.MenuV2CameraController.orig_Start orig, MenuV2CameraController self)
+        {
+            if (MenuV2Script.instance.isPauseMenu)
+            {
+                Object.Destroy(self.gameObject);
+                return;
             }
 
-            if (self.tagIntroHolder.activeSelf)
-            {
-                self.introTagCanSkip = true;
-            }
+            // Utilize the unused multiplayer menu as the menu position. Water doesn't exist in the menu by default, so add it in.
+            var water = Object.Instantiate(AssetLoadinator.Water);
+            water.SetActive(true);
 
-            orig(self);
+            var camPoint = self.cameraPoints[21];
+            // TODO: Make slight tweaks to the camera position to better fit?
+            var pos = camPoint.position;
+            CameraGame.instance.SetTarget((Transform)null, pos, (float)((double)camPoint.eulerAngles.y - 90.0 - 180.0), camPoint.eulerAngles.x, 0.0f, 0.0f, 0.0f, 100f);
+            CameraGame.instance.transform.position = pos;
+            CameraGame.instance.transform.eulerAngles = new Vector3(camPoint.eulerAngles.x, (float)((double)camPoint.eulerAngles.y - 90.0 - 180.0), camPoint.eulerAngles.z);
+            CameraGame.instance.SetChagesSpeedMagnitude(100, 100, 100, 100, 100);
         }
 
         private void LoadingScreenScript_Awake(On.LoadingScreenScript.orig_Awake orig, LoadingScreenScript self)

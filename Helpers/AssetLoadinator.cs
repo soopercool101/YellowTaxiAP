@@ -24,6 +24,7 @@ namespace YellowTaxiAP.Helpers
         public static Material ColorGearTimeTrialMaterial { get; set; }
         public static Material DebugGearMaterial { get; set; }
         public static GameObject NoEntrySign { get; private set; }
+        public static GameObject Water { get; private set; }
 
         public static int level = 3;
         public static void LoadAssets()
@@ -86,6 +87,11 @@ namespace YellowTaxiAP.Helpers
                     TaxiSkins.GrannysCorruptedTexture = corrupted.materials[0].mainTexture;
                     TaxiSkins.PinkFlamesCorruptedTexture = corrupted.materials[2].mainTexture;
                     TaxiSkins.AngryTaxiTexture = GetCarTexture(assetMasters["Asset Master ALL LEVELS"].prefabs.First(o => o.name.Equals("Car Angry")));
+
+                    // Water
+                    Water = Object.FindFirstObjectByType<WaterScript>().gameObject;
+                    Water.SetActive(false);
+                    Object.DontDestroyOnLoad(Water);
                     break;
                 // Traffic in Maurizio's City is a superset of Pizza Time, so can take all the taxi skins needed from here
                 case (int)Levels.Index.level_City:
