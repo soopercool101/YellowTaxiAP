@@ -256,6 +256,7 @@ namespace YellowTaxiAP.Managers
                     62 => [TaxiSkins.StarsAndStripesTexture],
                     70 => [TaxiSkins.PinkFlamesTexture],
                     71 => [TaxiSkins.PinkFlamesCorruptedTexture],
+                    72 => [TaxiSkins.PinkFlamesAlternateTexture],
                     80 => [TaxiSkins.PoliceCarTexture],
                     81 => [TaxiSkins.PoliceCarCorruptedTexture],
                     90 => [TaxiSkins.CityTaxiTexture],

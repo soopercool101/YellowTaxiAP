@@ -17,6 +17,7 @@ namespace YellowTaxiAP.Helpers
         public static Texture GrannysCorruptedTexture;
         public static Texture PinkFlamesTexture;
         public static Texture PinkFlamesCorruptedTexture;
+        public static Texture PinkFlamesAlternateTexture;
         public static Texture PoliceCarTexture;
         public static Texture PoliceCarCorruptedTexture;
         public static Texture StarsAndStripesTexture;

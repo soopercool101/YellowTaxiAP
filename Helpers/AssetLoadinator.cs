@@ -82,7 +82,7 @@ namespace YellowTaxiAP.Helpers
                     var grannysCar = Object.FindFirstObjectByType<GrandmaCarScript>(FindObjectsInactive.Include);
                     var granny = grannysCar.grandmaCar.GetComponent<MeshRenderer>();
                     TaxiSkins.GrannysTexture = granny.materials[0].mainTexture;
-                    TaxiSkins.PinkFlamesTexture = granny.materials[2].mainTexture;
+                    TaxiSkins.PinkFlamesAlternateTexture = granny.materials[2].mainTexture;
                     var corrupted = grannysCar.corruptedCar.GetComponent<MeshRenderer>();
                     TaxiSkins.GrannysCorruptedTexture = corrupted.materials[0].mainTexture;
                     TaxiSkins.PinkFlamesCorruptedTexture = corrupted.materials[2].mainTexture;
@@ -125,6 +125,11 @@ namespace YellowTaxiAP.Helpers
                         else if (car.name.Equals("Car Taxi Alternative"))
                         {
                             TaxiSkins.CityTaxiTexture = GetCarTexture(car);
+                        }
+                        // Pink Flames
+                        else if (car.name.Equals("Car Tuned"))
+                        {
+                            TaxiSkins.PinkFlamesTexture = GetCarTexture(car);
                         }
                     }
 
