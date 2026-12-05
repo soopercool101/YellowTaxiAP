@@ -94,6 +94,7 @@ namespace YellowTaxiAP.Helpers
                         62,
                         70,
                         71,
+                        72,
                         80,
                         81,
                         90,
