@@ -467,6 +467,9 @@ namespace YellowTaxiAP.Managers
                             animComponent.itWasANeverTakenGear = true;
                             animComponent.gearMesh.sharedMaterial = pickup.myMeshRend.sharedMaterial;
                             animComponent.gearMesh.GetComponent<Outline>().enabled = false;
+                            animComponent.gearHolder.GetChild(0).gameObject.GetComponent<Light>().color =
+                                animComponent.gearHolder.GetChild(1).gameObject.GetComponent<Light>().color =
+                                    pickup.rotateMe.GetChild(1).GetComponent<Light>().color;
                             pickup.KillMe();
                             break;
                         case BonusScript.Identity.gear when id.HasValue:
@@ -551,6 +554,9 @@ namespace YellowTaxiAP.Managers
                                 component.initialGearCameraZoomOnPortal = false;
                                 component.itWasANeverTakenGear = true;
                                 component.gearMesh.sharedMaterial = pickup.myMeshRend.sharedMaterial;
+                                component.gearHolder.GetChild(0).gameObject.GetComponent<Light>().color =
+                                    component.gearHolder.GetChild(1).gameObject.GetComponent<Light>().color =
+                                        pickup.rotateMe.GetChild(1).GetComponent<Light>().color;
                                 HudMasterScript.instance.gearShowCollectAnimation = true;
                             }
 
