@@ -154,6 +154,7 @@ namespace YellowTaxiAP.Archipelago
         public MoriosMindLaserBehavior MindLaserBehavior { get; set; }
 
         public bool QuickPickups { get; private set; }
+        public bool CollectedGearsAddTime { get; private set; }
 
         public int TaxiSkin { get; private set; }
 
@@ -222,6 +223,7 @@ namespace YellowTaxiAP.Archipelago
             Inverse = 1,
             Solid = 2,
             Ghost = 3,
+            RandomPerGear = 4,
         }
         public GearSkinType GearSkin { get; private set; }
 
@@ -231,6 +233,7 @@ namespace YellowTaxiAP.Archipelago
             Green,
             Blue,
             Custom,
+            RandomPerGear,
         }
         public SolidGearColorType SolidGearColor { get; private set; }
 
@@ -241,6 +244,7 @@ namespace YellowTaxiAP.Archipelago
             Green,
             Gold,
             Custom,
+            RandomPerGear,
         }
         public GhostGearColorType GhostGearColor { get; private set; }
 
@@ -905,6 +909,15 @@ namespace YellowTaxiAP.Archipelago
                 Plugin.Log("No slot data for quick_gear_pickups found");
             }
 
+            if (slotData.ContainsKey("collected_gears_add_time"))
+            {
+                CollectedGearsAddTime = (bool)slotData["collected_gears_add_time"];
+            }
+            else
+            {
+                Plugin.Log("No slot data for collected_gears_add_time found");
+            }
+
             if (slotData.ContainsKey("shop_hints"))
             {
                 ShopHints = (ShopHintType)(long) slotData["shop_hints"];
@@ -1106,6 +1119,9 @@ namespace YellowTaxiAP.Archipelago
                     case "vanilla_colorblind_blue":
                         SolidGearColor = SolidGearColorType.Blue;
                         break;
+                    case "random_per_gear":
+                        SolidGearColor = SolidGearColorType.RandomPerGear;
+                        break;
                     default:
                         SolidGearColor = SolidGearColorType.Custom;
                         ColorUtility.TryParseHtmlString(slotData["standard_gear_color"].ToString(),
@@ -1129,6 +1145,9 @@ namespace YellowTaxiAP.Archipelago
                         break;
                     case "gold":
                         GhostGearColor = GhostGearColorType.Gold;
+                        break;
+                    case "random_per_gear":
+                        GhostGearColor = GhostGearColorType.RandomPerGear;
                         break;
                     default:
                         GhostGearColor = GhostGearColorType.Custom;

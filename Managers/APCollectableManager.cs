@@ -6,7 +6,9 @@ using UnityEngine;
 using YellowTaxiAP.Archipelago;
 using YellowTaxiAP.Behaviours;
 using YellowTaxiAP.Helpers;
+using Color = UnityEngine.Color;
 using Object = UnityEngine.Object;
+using Random = UnityEngine.Random;
 
 namespace YellowTaxiAP.Managers
 {
@@ -109,6 +111,12 @@ namespace YellowTaxiAP.Managers
                     ? YTGVSlotData.GearSkinType.Ghost
                     : YTGVSlotData.GearSkinType.Solid;
             }
+            else if (gearSkin == YTGVSlotData.GearSkinType.RandomPerGear)
+            {
+                gearSkin = Random.RandomRangeInt(0, 2) == 0
+                    ? YTGVSlotData.GearSkinType.Ghost
+                    : YTGVSlotData.GearSkinType.Solid;
+            }
 
             if (gearSkin == YTGVSlotData.GearSkinType.Solid)
             {
@@ -125,7 +133,12 @@ namespace YellowTaxiAP.Managers
                         break;
                     case YTGVSlotData.SolidGearColorType.Custom:
                         myMeshRend.sharedMaterial = AssetLoadinator.ColorGearMaterial;
-                        lightSource?.GetComponent<Light>().color = myMeshRend.material.color;
+                        lightSource?.color = myMeshRend.material.color;
+                        break;
+                    case YTGVSlotData.SolidGearColorType.RandomPerGear:
+                        myMeshRend.sharedMaterial = AssetLoadinator.ColorGearMaterial;
+                        myMeshRend.material.color = Random.ColorHSV(0, 1, 0, 1, 0, 1);
+                        lightSource?.color = myMeshRend.material.color;
                         break;
                 }
             }
@@ -142,6 +155,12 @@ namespace YellowTaxiAP.Managers
                         break;
                     case YTGVSlotData.GhostGearColorType.Custom:
                         myMeshRend.sharedMaterial = AssetLoadinator.ColorGearTimeTrialMaterial;
+                        lightSource?.color = myMeshRend.material.color;
+                        break;
+                    case YTGVSlotData.GhostGearColorType.RandomPerGear:
+                        myMeshRend.sharedMaterial = AssetLoadinator.ColorGearTimeTrialMaterial;
+                        myMeshRend.material.color = new Color(Random.Range(0.0f, 1.0f), Random.Range(0.0f, 1.0f),
+                            Random.Range(0.0f, 1.0f), 1.0f);
                         lightSource?.color = myMeshRend.material.color;
                         break;
                 }
@@ -543,6 +562,8 @@ namespace YellowTaxiAP.Managers
 
                                 GenericPickupAnimationScript.SpawnNew("PickupVisualizer_AlreadyTakenGear",
                                     freezePlayer: false);
+                                if (Plugin.SlotData.CollectedGearsAddTime)
+                                    GameplayMaster.SetExtraTimer(5, true);
                             }
                             else if (Plugin.SlotData.QuickPickups || GameplayMaster.instance.timeAttackLevel || Plugin.CheatsEnabled)
                             {
