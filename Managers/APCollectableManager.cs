@@ -46,6 +46,21 @@ namespace YellowTaxiAP.Managers
 
             On.BonusScriptChild_PizzaGreen.Awake += BonusScriptChild_PizzaGreen_Awake;
             On.BonusScriptChild_PizzaGreen.Update += BonusScriptChild_PizzaGreen_Update;
+
+            On.BonusScript.SpawnCoinMoving += BonusScript_SpawnCoinMoving;
+            On.BonusScript.SpawnCoinMoving10 += BonusScript_SpawnCoinMoving10;
+        }
+
+        public static bool SuppressCoinSpawns;
+
+        private BonusScript BonusScript_SpawnCoinMoving10(On.BonusScript.orig_SpawnCoinMoving10 orig, Vector3 position, Vector3 velocity)
+        {
+            return SuppressCoinSpawns ? null : orig(position, velocity);
+        }
+
+        private BonusScript BonusScript_SpawnCoinMoving(On.BonusScript.orig_SpawnCoinMoving orig, Vector3 position, Vector3 velocity)
+        {
+            return SuppressCoinSpawns ? null : orig(position, velocity);
         }
 
         private void BenzinaioScript_DaltonicTextureRefresh(On.BenzinaioScript.orig_DaltonicTextureRefresh orig, BenzinaioScript self)

@@ -74,6 +74,19 @@ namespace YellowTaxiAP.Managers
             On.PersonPizzaKing.TalkWithPlayer += PersonPizzaKing_TalkWithPlayer;
             On.PersonPizzaKing.StartMinigame += PersonPizzaKing_StartMinigame;
             On.PersonPizzaKing.RewardPlayer += PersonPizzaKing_RewardPlayer;
+
+            On.PersonParent.DropCoroutine += PersonParent_DropCoroutine;
+        }
+
+        private IEnumerator PersonParent_DropCoroutine(On.PersonParent.orig_DropCoroutine orig, PersonParent self)
+        {
+            Plugin.Log($"Dropping off {self.name} ({PlayerScript.instance.currentClientId})");
+            APCollectableManager.SuppressCoinSpawns = true; // TODO: Only if this has an unchecked location
+#if DEBUG
+            DebugLocationHelper.CheckLocation("Fare", $"{((int)GameplayMaster.instance.levelId):D2}_{Identifiers.FARE_ID:D2}_{PlayerScript.instance.currentClientId:D5}");
+#endif
+            yield return orig(self);
+            APCollectableManager.SuppressCoinSpawns = false;
         }
 
         public static GameObject[] HatMasterDialogues;
@@ -544,7 +557,7 @@ namespace YellowTaxiAP.Managers
             orig(self);
             if (alreadyPickedUp != self.alreadyPickedUp)
             {
-                Plugin.Log($"{self.name} ({self.myId}) has encountered an alreadyPickedUp mismatch. Fixing!");
+                //Plugin.Log($"{self.name} ({self.myId}) has encountered an alreadyPickedUp mismatch. Fixing!");
                 self.alreadyPickedUp = alreadyPickedUp;
                 self.LineRendererAlreadyPickedUpRefresh();
             }

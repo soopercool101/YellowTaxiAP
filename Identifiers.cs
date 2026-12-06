@@ -15,6 +15,7 @@ public static class Identifiers
     public const int NPC_ID = 8;
     public const int CHECKPOINT_ID = 9;
     public const int PERLEVELPICKUP_ID = 12;
+    public const int FARE_ID = 15;
     public const int PSYCHO_ID = 20;
     public const int CHEESE_ID = 21;
 
