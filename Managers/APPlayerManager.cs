@@ -177,7 +177,7 @@ namespace YellowTaxiAP.Managers
                 var allowedVerticalOffset = 4.5;
                 if (GameplayMaster.instance.levelId == Data.LevelId.L4_ArcadePanik && self.transform.position.x > 480)
                 {
-                    allowedVerticalOffset = 5;
+                    allowedVerticalOffset = 5.5;
                 }
                 if (other.CompareTag("SpinArea") && other.transform.position.y < self.transform.position.y + allowedVerticalOffset && other.transform.position.y > self.transform.position.y - 2.0)
                 {
