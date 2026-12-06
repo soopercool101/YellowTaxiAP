@@ -79,6 +79,12 @@ public class WarpInfo
                 PlayerScript.instance.transform.GetYAngle(), ZoneMaster.currentZoneId,
                 LightDirectionalScript.instance?.myLight?.enabled ?? false, WaterScript.instance?.WaterEnable ?? false,
                 GameplayMaster.instance?.levelSoundtrack ?? "default", BackgroundMaster.instance?.name ?? "default");
+            warp.CurrentTime = -1;
+            if (GameplayMaster.instance)
+            {
+                warp.CurrentTime = Mathf.Max(GameplayMaster.instance.gameTimer,
+                    CheckpointScript.latestCheckpointTimerSet, GameplayMaster.instance.gameTimerReset);
+            }
             warp.CurrentTime = GameplayMaster.instance?.gameTimer ?? -1;
             return warp;
         }
