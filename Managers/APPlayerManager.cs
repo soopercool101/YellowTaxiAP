@@ -160,6 +160,13 @@ namespace YellowTaxiAP.Managers
             }
 
             orig(self, other);
+            if (SpinAttackLevel < 2)
+                return;
+            var detail = other.gameObject.GetComponent<DetailScript>();
+            if (detail && detail.myBowlingBundle)
+            {
+                detail.myBowlingBundle.touchedByPlayer = false;
+            }
         }
 
         private void QuestionBlockScript_OnTriggerEnter(On.QuestionBlockScript.orig_OnTriggerEnter orig, QuestionBlockScript self, Collider other)
