@@ -132,12 +132,8 @@ namespace YellowTaxiAP.Managers
             water.SetActive(true);
 
             var camPoint = self.cameraPoints[21];
-            // TODO: Make slight tweaks to the camera position to better fit?
-            var pos = camPoint.position;
-            CameraGame.instance.SetTarget((Transform)null, pos, (float)((double)camPoint.eulerAngles.y - 90.0 - 180.0), camPoint.eulerAngles.x, 0.0f, 0.0f, 0.0f, 100f);
-            CameraGame.instance.transform.position = pos;
-            CameraGame.instance.transform.eulerAngles = new Vector3(camPoint.eulerAngles.x, (float)((double)camPoint.eulerAngles.y - 90.0 - 180.0), camPoint.eulerAngles.z);
-            CameraGame.instance.SetChagesSpeedMagnitude(100, 100, 100, 100, 100);
+            CameraGame.instance.SetTarget(null, camPoint.position, (float)(camPoint.eulerAngles.y - 90.0 - 180.0), camPoint.eulerAngles.x, 0.0f, 0.0f, 0.0f, 100f);
+            CameraGame.instance.CameraTargetRepositionRoutine(true);
         }
 
         private void LoadingScreenScript_Awake(On.LoadingScreenScript.orig_Awake orig, LoadingScreenScript self)
