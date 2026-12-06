@@ -49,6 +49,23 @@ namespace YellowTaxiAP.Managers
 
             On.BonusScript.SpawnCoinMoving += BonusScript_SpawnCoinMoving;
             On.BonusScript.SpawnCoinMoving10 += BonusScript_SpawnCoinMoving10;
+
+            On.BowlingPinBundleScript.Awake += BowlingPinBundleScript_Awake;
+        }
+
+        private void BowlingPinBundleScript_Awake(On.BowlingPinBundleScript.orig_Awake orig, BowlingPinBundleScript self)
+        {
+            orig(self);
+
+            // Because coin spawning is done in the middle of update, this is the cleanest way to do this
+            // ...probably
+            if (self.spawnMe)
+            {
+                var gameObject = Object.Instantiate(self.spawnMe);
+                gameObject.GetComponent<BonusScript>().coinIndex = 10100 + (int)self.transform.position.z;
+                gameObject.transform.position = new Vector3(-100000, -100000, -100000);
+                self.spawnMe = gameObject;
+            }
         }
 
         public static bool SuppressCoinSpawns;
