@@ -165,9 +165,14 @@ namespace YellowTaxiAP.Managers
         private void QuestionBlockScript_OnTriggerEnter(On.QuestionBlockScript.orig_OnTriggerEnter orig, QuestionBlockScript self, Collider other)
         {
             orig(self, other);
-            if (!self.isFlippable && SpinAttackLevel >= 2)
+            if ((!self.isFlippable || GameplayMaster.instance.levelId == Data.LevelId.L4_ArcadePanik) && SpinAttackLevel >= 2)
             {
-                if (other.CompareTag("SpinArea") && other.transform.position.y < self.transform.position.y + 4.5 && other.transform.position.y > self.transform.position.y - 2.0)
+                var allowedVerticalOffset = 4.5;
+                if (GameplayMaster.instance.levelId == Data.LevelId.L4_ArcadePanik && self.transform.position.x > 480)
+                {
+                    allowedVerticalOffset = 5;
+                }
+                if (other.CompareTag("SpinArea") && other.transform.position.y < self.transform.position.y + allowedVerticalOffset && other.transform.position.y > self.transform.position.y - 2.0)
                 {
                     self.Activate();
                 }
