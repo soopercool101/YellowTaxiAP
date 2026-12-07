@@ -137,7 +137,8 @@ namespace YellowTaxiAP.Managers
                         break;
                     case YTGVSlotData.SolidGearColorType.RandomPerGear:
                         myMeshRend.sharedMaterial = AssetLoadinator.ColorGearMaterial;
-                        myMeshRend.material.color = Random.ColorHSV(0, 1, 0, 1, 0, 1);
+                        myMeshRend.material.color = new Color(Random.Range(0.0f, 1.0f), Random.Range(0.0f, 1.0f),
+                            Random.Range(0.0f, 1.0f), 1.0f);
                         lightSource?.color = myMeshRend.material.color;
                         break;
                 }
