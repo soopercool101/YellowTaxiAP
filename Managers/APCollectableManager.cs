@@ -86,12 +86,22 @@ namespace YellowTaxiAP.Managers
         {
             if (self.gearHasPickedUpMaterial)
                 return;
-            SetGearColor(self.ingranaggioMeshRend, self.gearBaseMaterial, self.gearDaltonicMaterial);
+
+            if (!self.gearScr)
+            {
+                self.gearScr = BonusScript.gearsList.First(gear => gear.gearArrayIndex == self.gearId);
+                self.gearScr.gearDaltonicMaterial = null;
+            }
+            SetGearColor(self.ingranaggioMeshRend, self.gearBaseMaterial, self.gearDaltonicMaterial, self.gearScr.rotateMe.GetChild(1).GetComponent<Light>());
+            self.gearScr.myMeshRend.material = new Material(self.ingranaggioMeshRend.material);
         }
 
         private void BonusScript_GearDaltonicTextureRefresh(On.BonusScript.orig_GearDaltonicTextureRefresh orig, BonusScript self)
         {
             if (self.gearHasPickedupUpTexture)
+                return;
+            // This is used here to flag that the gear needs to match an oil pump and should not be rerolled
+            if (self.gearDaltonicMaterial == null)
                 return;
             SetGearColor(self.myMeshRend, self.gearBaseMaterial, self.gearDaltonicMaterial, self.rotateMe.GetChild(1).GetComponent<Light>());
         }
