@@ -2106,7 +2106,7 @@ namespace YellowTaxiAP
             { "1_03_00156", "Bombeach - Coin on Starting Island #6" },
             { "1_03_00157", "Bombeach - Coin on Starting Island #7" },
             { "1_03_00158", "Bombeach - Coin on Starting Island #8" },
-            { "1_01_00001", "Bombeach - Gear - Escort Gonono" },
+            { "1_01_00001", "Bombeach - Gear - Escort Gonono on Starting Beach" },
             { "1_21_00001", "Bombeach - Cheese Behind First Houses Before Beach Hotel" },
             { "1_03_00179", "Bombeach - Coin on Main Road Before Beach Hotel #1" },
             { "1_03_00180", "Bombeach - Coin on Main Road Before Beach Hotel #2" },
@@ -12019,7 +12019,13 @@ namespace YellowTaxiAP
                 {
                     //GUIUtility.systemCopyBuffer = GameplayMaster.instance.levelId.ToString();
                 }
-                Plugin.Log($"{GameplayMaster.instance.levelId}: {name}. There are {bonuses.Count} AP collectables, {checkpoints.Count} checkpoints, {hats} purchasable hats, and {cheeses} remaining cheeses in all subareas here for a total of {bonuses.Count + cheeses + checkpoints.Count + hats} likely locations. Currently {documentedChecks} have been sorted into {(DebugLocationHelper.PerLevelIDs.ContainsKey(GameplayMaster.instance.levelId.ToString()) ? DebugLocationHelper.PerLevelIDs[GameplayMaster.instance.levelId.ToString()].Count : 0)} regions.");
+                var fares = Object.FindObjectsByType<PersonParent>(FindObjectsInactive.Include, FindObjectsSortMode.None).Count(o => !o.justWantToTalk && o.myTarget != null && (o.dialogueDropDown == null || o.dialogueDropDown.GetComponent<DialogueScript>().gearIdToSpawn < 0));
+                var s = $"{GameplayMaster.instance.levelId}: {name}. There are {bonuses.Count} AP collectables, {checkpoints.Count} checkpoints, {hats} purchasable hats, and {cheeses} remaining cheeses in all subareas here for a total of {bonuses.Count + cheeses + checkpoints.Count + hats} likely locations. Currently {documentedChecks} have been sorted into {(DebugLocationHelper.PerLevelIDs.ContainsKey(GameplayMaster.instance.levelId.ToString()) ? DebugLocationHelper.PerLevelIDs[GameplayMaster.instance.levelId.ToString()].Count : 0)} regions.";
+                if (fares > 0)
+                {
+                    s += $" Additionally, {fares} non-gear fares are found here.";
+                }
+                Plugin.Log(s);
             }
         }
     }

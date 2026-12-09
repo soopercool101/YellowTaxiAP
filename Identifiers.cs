@@ -28,6 +28,12 @@ public static class Identifiers
     public const int GLIDE_ID = 6;
     public const int MAP_ID = 8;
 
+    // I made this helper function *way* too late lmao
+    public static long GetLocationId(Data.LevelId level, int typeId, int baseId)
+    {
+        return (int)level * 1_00_00000 + typeId * 1_00000 + baseId;
+    }
+
     public enum ItemID
     {
         Gear = 1,

@@ -81,12 +81,24 @@ namespace YellowTaxiAP.Managers
         private IEnumerator PersonParent_DropCoroutine(On.PersonParent.orig_DropCoroutine orig, PersonParent self)
         {
             Plugin.Log($"Dropping off {self.name} ({PlayerScript.instance.currentClientId})");
-            APCollectableManager.SuppressCoinSpawns = true; // TODO: Only if this has an unchecked location
+            var gearNpc = self.dialogueDropDown &&
+                          self.dialogueDropDown.GetComponent<DialogueScript>().gearIdToSpawn >= 0;
+            long locId = 0;
+            if (!gearNpc)
+            {
+                locId = Identifiers.GetLocationId(GameplayMaster.instance.levelId, Identifiers.FARE_ID,
+                    PlayerScript.instance.currentClientId);
+                APCollectableManager.SuppressCoinSpawns = Plugin.ArchipelagoClient.LocationUncleared(locId);
 #if DEBUG
-            DebugLocationHelper.CheckLocation("Fare", $"{((int)GameplayMaster.instance.levelId):D2}_{Identifiers.FARE_ID:D2}_{PlayerScript.instance.currentClientId:D5}");
+                DebugLocationHelper.CheckLocation("Fare", $"{((int)GameplayMaster.instance.levelId)}{Identifiers.FARE_ID:D2}{PlayerScript.instance.currentClientId:D5}");
 #endif
+            }
             yield return orig(self);
-            APCollectableManager.SuppressCoinSpawns = false;
+            if (!gearNpc)
+            {
+                Plugin.ArchipelagoClient.SendLocation(locId);
+                APCollectableManager.SuppressCoinSpawns = false;
+            }
         }
 
         public static GameObject[] HatMasterDialogues;
@@ -441,6 +453,12 @@ namespace YellowTaxiAP.Managers
                 self.transform.position = new Vector3(167, 10, -460);
                 shouldBeGameRelevant = true;
             }
+            else if (GameplayMaster.instance.levelId == Data.LevelId.L20_PsychoTaxi && self.myId == 28)
+            {
+                // Ray Volver has the same id for both her appearances in psycho taxi. Give her a unique one.
+                Plugin.Log($"Updating ID for {self.name}");
+                self.myId = 10000 + (int)self.transform.position.y;
+            }
 
             var dialogue = self.dialoguePickup?.GetComponent<DialogueScript>();
             if (self.justWantToTalk)
@@ -513,13 +531,17 @@ namespace YellowTaxiAP.Managers
             }
             else if (self.myTarget != null)
             {
-                // TODO: Have this reflect faresanity
                 if (self.dialogueDropDown != null && self.dialogueDropDown.GetComponent<DialogueScript>().gearIdToSpawn > 0)
                 {
                     var gearId = (long)GameplayMaster.instance.levelId * 1_00_00000 + 100000 +
                                  self.dialogueDropDown.GetComponent<DialogueScript>().gearIdToSpawn;
                     shouldBeGameRelevant = Plugin.ArchipelagoClient.LocationUncleared(gearId);
                     Plugin.Log($"Checking {gearId} picked up state ({!shouldBeGameRelevant})");
+                }
+                else
+                {
+                    shouldBeGameRelevant = Plugin.ArchipelagoClient.LocationUncleared(
+                        Identifiers.GetLocationId(GameplayMaster.instance.levelId, Identifiers.FARE_ID, self.myId));
                 }
 
                 if (!shouldBeGameRelevant.Value)
