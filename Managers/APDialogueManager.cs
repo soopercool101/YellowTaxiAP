@@ -94,10 +94,13 @@ namespace YellowTaxiAP.Managers
 #endif
             }
             yield return orig(self);
-            if (!gearNpc)
+            if (APCollectableManager.SuppressCoinSpawns)
             {
                 Plugin.ArchipelagoClient.SendLocation(locId);
                 APCollectableManager.SuppressCoinSpawns = false;
+                // Drop doesn't happen for bad judgements normally
+                if (!Sound.IsPlaying("SoundCoinsSpawnClient"))
+                    Sound.Play("SoundCoinsSpawnClient");
             }
         }
 
