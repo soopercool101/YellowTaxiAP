@@ -85,7 +85,6 @@ public class WarpInfo
                 warp.CurrentTime = Mathf.Max(GameplayMaster.instance.gameTimer,
                     CheckpointScript.latestCheckpointTimerSet, GameplayMaster.instance.gameTimerReset);
             }
-            warp.CurrentTime = GameplayMaster.instance?.gameTimer ?? -1;
             return warp;
         }
     } 
