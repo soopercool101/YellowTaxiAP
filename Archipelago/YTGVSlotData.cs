@@ -133,6 +133,7 @@ namespace YellowTaxiAP.Archipelago
         public bool EarlyPizzaWheels { get; private set; }
         public bool ExcludeSpikeBunny { get; private set; }
         public bool ExcludeTopBunny { get; private set; }
+        public byte? BunniesPerKaizoLevel { get; private set; }
 
         public bool OpenGrannysIsland { get; private set; }
         public bool LockedMoriosLab { get; private set; }
@@ -796,6 +797,17 @@ namespace YellowTaxiAP.Archipelago
                 Plugin.Log("No slot data for exclude_top_bunny found");
             }
 
+
+            if (slotData.ContainsKey("bunnies_per_kaizo_level"))
+            {
+                BunniesPerKaizoLevel = (byte)(long)slotData["bunnies_per_kaizo_level"];
+                Plugin.Log($"Bunnies per kaizo level: {BunniesPerKaizoLevel.Value}");
+            }
+            else
+            {
+                // This means use the level bunny count
+                BunniesPerKaizoLevel = null;
+            }
 
             if (slotData.ContainsKey("open_grannys_island"))
             {

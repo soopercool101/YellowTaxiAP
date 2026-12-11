@@ -283,7 +283,7 @@ namespace YellowTaxiAP.Managers
             }
             else if (kaizoLevel.HasValue)
             {
-                self.titleText.text = $"<sprite name=\"OrangeBunny\"> {Data.BunniesGetLevelCollectedNumber(kaizoLevel.Value)}/{Data.BunniesGetLevelMaxNumber(kaizoLevel.Value)}";
+                self.titleText.text = $"<sprite name=\"OrangeBunny\"> {Data.BunniesGetLevelCollectedNumber(kaizoLevel.Value)}/{APPortalManager.GetPortalBunnyCost(kaizoLevel.Value)}";
             }
 
             MinimapUiNodeScript.unlockedUndiscoveredList.Remove(self);

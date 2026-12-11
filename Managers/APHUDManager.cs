@@ -64,7 +64,7 @@ namespace YellowTaxiAP.Managers
             if (!hud)
                 return;
             var levelName = level == Data.LevelId.Hub ? LocalizationManager.GetTermTranslation("LEVEL_NAME_GRANNY_ISLAND_LAB") : Data.levelDataList[(int)level].GetName();
-            hud.bunniesTotalText.text = $"<size=0.8> </size><size=2>{levelName}: {Data.BunniesGetLevelCollectedNumber(level)}/{Data.BunniesGetLevelMaxNumber(level)}</size>";
+            hud.bunniesTotalText.text = $"<size=0.8> </size><size=2>{levelName}: {Data.BunniesGetLevelCollectedNumber(level)}/{APPortalManager.GetPortalBunnyCost(level)}</size>";
             hud.bunniesShowTimer = 3f;
             hud.bunniesTotalHolder.gameObject.SetActive(true);
             hud.destructionHolder.gameObject.SetActive(false);

@@ -50,9 +50,10 @@ namespace YellowTaxiAP.Managers
         private void PortalScript_Start(On.PortalScript.orig_Start orig, PortalScript self)
         {
             orig(self);
-            // Fix Granny's Island texture loading for kaizo portal
+            // Make sure kaizo text and texture is set correctly (gets overridden in base start)
             if (self.kaizoLevelId != LevelId.noone)
             {
+                self.CostUpdateTry();
                 self.levelImage.sprite = Colors.instance.portalTextures[(int)self.kaizoLevelId];
             }
         }
@@ -256,17 +257,39 @@ namespace YellowTaxiAP.Managers
             }
             else // Update bunny portals
             {
-                self.kaizoEnabled = BunniesGetLevelCollectedNumber(self.kaizoLevelId) >= BunniesGetLevelMaxNumber(self.kaizoLevelId) || self.kaizoLevelId == LevelId.L16_Rocket;
+                var bunniesNeeded = GetPortalBunnyCost(self.kaizoLevelId);
+                self.kaizoEnabled = self.kaizoLevelId == LevelId.L16_Rocket || BunniesGetLevelCollectedNumber(self.kaizoLevelId) >= bunniesNeeded;
 #if DEBUG
                 if (DebugLocationHelper.Enabled)
                 {
                     self.kaizoEnabled = true;
                 }
 #endif
-                self._name = self.kaizoLevelId == LevelId.L16_Rocket ? "" : $"{BunniesGetLevelCollectedNumber(self.kaizoLevelId).ToString()}/{BunniesGetLevelMaxNumber(self.kaizoLevelId).ToString()}<sprite name=\"GoldenBunnyOutlined\">";
+                if (bunniesNeeded > 0)
+                {
+                    self._name = self.kaizoLevelId == LevelId.L16_Rocket
+                        ? string.Empty
+                        : $"{BunniesGetLevelCollectedNumber(self.kaizoLevelId)}/{bunniesNeeded}<sprite name=\"GoldenBunnyOutlined\">";
+                }
+                else
+                {
+                    self._name = string.Empty;
+                }
                 self.nameText.text = self._name;
                 self.nameText.rectTransform.anchoredPosition = self.kaizoEnabled ? new Vector2(0.0f, 8.0f) : new Vector2(0.0f, 3.5f);
             }
+        }
+
+        public static int GetPortalBunnyCost(LevelId kaizoLevelId)
+        {
+            var bunniesNeeded = BunniesGetLevelMaxNumber(kaizoLevelId);
+            if (Plugin.SlotData.BunniesPerKaizoLevel != null)
+            {
+                // Don't set it to more than the amount of bunnies in a level. In the worst case Hub only has 1 bunny!
+                bunniesNeeded = Math.Min(bunniesNeeded, Plugin.SlotData.BunniesPerKaizoLevel.Value);
+            }
+
+            return bunniesNeeded;
         }
 
         private void PortalScript_PortalOpenStart(On.PortalScript.orig_PortalOpenStart orig, PortalScript self)
