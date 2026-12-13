@@ -7216,6 +7216,43 @@ namespace YellowTaxiAP
 
         #endregion
 
+        #region Ruined Observatory
+
+        [Description("Observing - Starting Area")]
+        public static Dictionary<string, string> ObservingStartingArea = new()
+        {
+            { "13_03_00011", "Observing - Coin on First Bridge from Start #1" },
+            { "13_03_00012", "Observing - Coin on First Bridge from Start #2" },
+            { "13_03_00013", "Observing - Coin on First Bridge from Start #3" },
+            { "13_03_00014", "Observing - Coin on First Bridge from Start #4" },
+            { "13_03_00015", "Observing - Coin on First Bridge from Start #5" },
+            { "13_03_00016", "Observing - Coin on First Bridge from Start #6" },
+            { "13_03_00017", "Observing - Coin on First Bridge from Start #7" },
+            { "13_03_00018", "Observing - Coin on First Bridge from Start #8" },
+            { "13_03_00019", "Observing - Coin on First Bridge from Start #9" },
+            { "13_03_00020", "Observing - Coin on First Bridge from Start #10" },
+            { "13_03_00021", "Observing - Coin on Second Bridge from Start #1" },
+            { "13_03_00022", "Observing - Coin on Second Bridge from Start #2" },
+            { "13_03_00023", "Observing - Coin on Second Bridge from Start #3" },
+            { "13_03_00024", "Observing - Coin on Second Bridge from Start #4" },
+            { "13_03_00025", "Observing - Coin on Second Bridge from Start #5" },
+            { "13_03_00026", "Observing - Coin on Second Bridge from Start #6" },
+            { "13_03_00027", "Observing - Coin on Second Bridge from Start #7" },
+            { "13_03_00028", "Observing - Coin on Second Bridge from Start #8" },
+            { "13_03_00029", "Observing - Coin on Second Bridge from Start #9" },
+            { "13_03_00030", "Observing - Coin on Second Bridge from Start #10" },
+            { "13_09_00335", "Observing - Checkpoint Under Arch Near Start" },
+            { "13_21_00002", "Observing - Cheese Near Arch Near Start" },
+            { "13_03_00289", "Observing - Chest on Lone Tower Near Start" },
+        };
+
+        public static Dictionary<string, string> RuinedObservatorySpecialRules = new()
+        {
+            { "Observing - Chest on Lone Tower Near Start", "B1 & GP/J1 | GP+J2" },
+        };
+
+        #endregion
+
         #region Mosk's Rocket
 
         [Description("Mosk's Rocket - Starting Area")]
@@ -8437,6 +8474,9 @@ namespace YellowTaxiAP
             new(GetDescription(nameof(MoriosMindTVs)), MoriosMindTVs),
             new(GetDescription(nameof(Dreaming)), Dreaming),
 
+            // Ruined Observatory Areas
+            new(GetDescription(nameof(ObservingStartingArea)), ObservingStartingArea),
+
             // Rocket Areas
             new(GetDescription(nameof(RocketStartingArea)), RocketStartingArea),
             new(GetDescription(nameof(RocketBombeachArcadePizzaArea)), RocketBombeachArcadePizzaArea),
@@ -8536,6 +8576,7 @@ namespace YellowTaxiAP
             { nameof(Data.LevelId.L9_City), MauriziosCitySpecialRules },
             { nameof(Data.LevelId.L10_CrashTestIndustries), CrashTestIndustriesSpecialRules },
             { nameof(Data.LevelId.L12_MoriosMind), MoriosMindSpecialRules },
+            { nameof(Data.LevelId.L13_StarmanCastle), RuinedObservatorySpecialRules },
             { nameof(Data.LevelId.L16_Rocket), RocketSpecialRules },
             { nameof(Data.LevelId.L18_TimeAttack02), GettingGudSpecialRules },
             { nameof(Data.LevelId.L19_TimeAttack03), ProTricksSpecialRules },
@@ -8881,6 +8922,12 @@ namespace YellowTaxiAP
                     MoriosMindDreamingArea,
                     MoriosMindTVs,
                     Dreaming,
+                ]
+            },
+            {
+                nameof(Data.LevelId.L13_StarmanCastle),
+                [
+                    ObservingStartingArea,
                 ]
             },
             {
@@ -9668,6 +9715,7 @@ namespace YellowTaxiAP
             {
                 GetDescription(nameof(MoriosLabFinalFloor)),
                 [
+                    new RegionConnection("Morio's Lab - Ruined Observatory Portal", "{PORTAL}Ruined Observatory", ConnectionType.Warp, "PortalRuinedObservatory"),
                     new RegionConnection(MoriosLabFifthFloorHighPillars, "J1 | X1+B1"),
                     new RegionConnection(MoriosLabFinalFloorPipes, "J1"),
                     new RegionConnection(MoriosLabFinalFloorCatwalk, "J2 | J1+X1"),
@@ -11015,6 +11063,17 @@ namespace YellowTaxiAP
                 GetDescription(nameof(Dreaming)),
                 [
                     new RegionConnection("Dreaming - Exit Pipe", MoriosMindDreamingArea, ConnectionType.Subwarp),
+                ]
+            },
+
+            #endregion
+
+            #region Ruined Observatory Connections
+
+            {
+                GetDescription(nameof(ObservingStartingArea)),
+                [
+
                 ]
             },
 
