@@ -193,7 +193,7 @@ namespace YellowTaxiAP
             { "0_03_00112", "Granny's Island - Coin in Construction Site #8" },
             { "0_03_00109", "Granny's Island - Coin in Construction Site #9" },
             { "0_03_00106", "Granny's Island - Coin in Construction Site #10" },
-            { "0_01_00017", "Granny's Island - Gear - Escort Morco" },
+            { "0_01_00017", "Granny's Island - Gear - Fare from Morco" },
             { "0_03_00309", "Granny's Island - Coin on Roofs Near Hat World #1" },
             { "0_03_00308", "Granny's Island - Coin on Roofs Near Hat World #2" },
             { "0_03_00316", "Granny's Island - Coin on Roofs Near Hat World #3" },
@@ -2106,7 +2106,7 @@ namespace YellowTaxiAP
             { "1_03_00156", "Bombeach - Coin on Starting Island #6" },
             { "1_03_00157", "Bombeach - Coin on Starting Island #7" },
             { "1_03_00158", "Bombeach - Coin on Starting Island #8" },
-            { "1_01_00001", "Bombeach - Gear - Escort Gonono on Starting Beach" },
+            { "1_01_00001", "Bombeach - Gear - Fare from Gonono on Starting Beach" },
             { "1_21_00001", "Bombeach - Cheese Behind First Houses Before Beach Hotel" },
             { "1_03_00179", "Bombeach - Coin on Main Road Before Beach Hotel #1" },
             { "1_03_00180", "Bombeach - Coin on Main Road Before Beach Hotel #2" },
@@ -5004,7 +5004,7 @@ namespace YellowTaxiAP
         [Description("Fecal Matters - Roundabout Hill Tier 3")]
         public static Dictionary<string, string> FecalMattersRoundaboutHillTier3 = new()
         {
-            { "7_01_00008", "Fecal Matters - Gear - Escort Bulldog Doggo on Roundabout Hill" },
+            { "7_01_00008", "Fecal Matters - Gear - Fare from Gray Bulldog Doggo on Roundabout Hill" },
             { "7_02_00000", "Fecal Matters - Bunny - Above Roundabout" },
         };
 
@@ -5061,12 +5061,12 @@ namespace YellowTaxiAP
             { "7_03_00127", "Fecal Matters - Coin on Island Overlooking Main Road #28" },
         };
 
-        [Description("Fecal Matters - Boost or Backflip")]
-        public static Dictionary<string, string> FecalMattersBoostOrBackflip = new()
+        [Description("Fecal Matters - Boost")]
+        public static Dictionary<string, string> FecalMattersBoost = new()
         {
             { "7_01_00006", "Fecal Matters - Gear - Center of Village Island" },
             { "7_21_00004", "Fecal Matters - Cheese on Village Island" },
-            { "7_01_00007", "Fecal Matters - Gear - Escort Bulldog Doggo on Village Island" },
+            { "7_01_00007", "Fecal Matters - Gear - Fare from Gray Bulldog Doggo on Village Island" },
             { "7_01_00004", "Fecal Matters - Gear - Fire Hydrant on Mountain" },
             { "7_21_00002", "Fecal Matters - Cheese on Mountain" },
             { "7_01_00001", "Fecal Matters - Gear - Talk to Skeletrone" },
@@ -5133,7 +5133,8 @@ namespace YellowTaxiAP
 
         public static Dictionary<string, string> FecalMattersSpecialRules = new()
         {
-            { "Fecal Matters - Gear - Escort Bulldog Doggo on Roundabout Hill", $"{{{GetDescription(nameof(FecalMattersBoostOrBackflip))}}}" },
+            { "Fecal Matters - Gear - Fare from Gray Bulldog Doggo on Roundabout Hill", $"{{{GetDescription(nameof(FecalMattersBoost))}}}" },
+            { "Fecal Matters - Gear - Fare from Gray Bulldog Doggo on Village Island", "X1/J2/OS" },
         };
 
         #endregion
@@ -5687,7 +5688,7 @@ namespace YellowTaxiAP
         [Description("Maurizio's City - Starting Area")]
         public static Dictionary<string, string> MauriziosCityStartingArea = new()
         {
-            { "9_01_00016", "Maurizio's City - Gear - Escort Umarell From Lowest Level"  },
+            { "9_01_00016", "Maurizio's City - Gear - Fare from Umarell on Lowest Level"  },
             { "9_21_00006", "Maurizio's City - Cheese Under Cliff Near Vladeroni on Lowest Level" },
             { "9_09_00058", "Maurizio's City - Checkpoint - Plaza on Lowest Level" },
             { "9_03_00016", "Maurizio's City - Coin on Main Road on Lowest Level #1" },
@@ -5695,8 +5696,8 @@ namespace YellowTaxiAP
             { "9_03_00014", "Maurizio's City - Coin on Main Road on Lowest Level #3" },
             { "9_03_00013", "Maurizio's City - Coin on Main Road on Lowest Level #4" },
             { "9_03_00012", "Maurizio's City - Coin on Main Road on Lowest Level #5" },
-            { "9_01_00014", "Maurizio's City - Gear - Escort Shaboiardo" },
-            { "9_01_00012", "Maurizio's City - Gear - Escort Busy Man From Lowest Level" },
+            { "9_01_00014", "Maurizio's City - Gear - Fare from Shaboiardo" },
+            { "9_01_00012", "Maurizio's City - Gear - Fare from Busy Man on Lowest Level" },
             { "9_03_00020", "Maurizio's City - Coin in Building Alcove on Lowest Level #1" },
             { "9_03_00021", "Maurizio's City - Coin in Building Alcove on Lowest Level #2" },
             { "9_03_00022", "Maurizio's City - Coin in Building Alcove on Lowest Level #3" },
@@ -5752,7 +5753,7 @@ namespace YellowTaxiAP
             { "9_03_00108", "Maurizio's City - Coin on House Roof on Lower Middle Level #4" },
             { "9_03_00109", "Maurizio's City - Coin on House Roof on Lower Middle Level #5" },
             { "9_03_00110", "Maurizio's City - Coin on House Roof on Lower Middle Level #6" },
-            { "9_01_00007", "Maurizio's City - Gear - Escort Busy Man From Lower Middle Level" },
+            { "9_01_00007", "Maurizio's City - Gear - Fare from Busy Man on Lower Middle Level" },
             { "9_21_00003", "Maurizio's City - Cheese Near Oil Pump on Lower Middle Level" },
             { "9_03_00140", "Maurizio's City - Coin on Ledge Left of Main Road Ramp Between Middle Levels #1" },
             { "9_03_00141", "Maurizio's City - Coin on Ledge Left of Main Road Ramp Between Middle Levels #2" },
@@ -5841,9 +5842,9 @@ namespace YellowTaxiAP
             { "9_03_00349", "Maurizio's City - Coin Leading Up Building on Upper Level #4" },
             { "9_03_00352", "Maurizio's City - Coin Leading Up Building on Upper Level #5" },
             { "9_03_00355", "Maurizio's City - Coin Leading Up Building on Upper Level #6" },
-            { "9_01_00009", "Maurizio's City - Gear - Escort Pietro Parcheggio" },
-            { "9_01_00017", "Maurizio's City - Gear - Escort Uigliam" },
-            { "9_01_00008", "Maurizio's City - Gear - Escort Doggo" },
+            { "9_01_00009", "Maurizio's City - Gear - Fare from Pietro Parcheggio" },
+            { "9_01_00017", "Maurizio's City - Gear - Fare from Uigliam" },
+            { "9_01_00008", "Maurizio's City - Gear - Fare from Doggo" },
             { "9_21_00001", "Maurizio's City - Cheese Near Doggo on Upper Level" },
         };
 
@@ -7066,6 +7067,7 @@ namespace YellowTaxiAP
             { "12_03_00287", "Morio's Mind - Coin on High Path Left of Start #7" },
             { "12_03_00286", "Morio's Mind - Coin on High Path Left of Start #8" },
             { "12_01_00004", "Morio's Mind - Gear - High Path Left of Start" },
+            { "12_01_00003", "Morio's Mind - Gear - On House Above Left Path" },
         };
 
 
@@ -7157,7 +7159,6 @@ namespace YellowTaxiAP
             { "12_03_00282", "Morio's Mind - Coin on Cloud House Platform Above Right Path #6" },
             { "12_03_00281", "Morio's Mind - Coin on Cloud House Platform Above Right Path #7" },
             { "12_03_00280", "Morio's Mind - Coin on Cloud House Platform Above Right Path #8" },
-            { "12_01_00003", "Morio's Mind - Gear - On House Above Right Path" }
         };
 
         [Description("Morio's Mind - Outside Dreaming Entrance")]
@@ -7208,7 +7209,7 @@ namespace YellowTaxiAP
             { "Morio's Mind - Bunny - Near Password Platform", "X3/B1/J1" },
             { "Morio's Mind - Gear - Behind Laser Walls Above Right Path", "X1/B1 & Lasers/J1/SP2 | X1+B1" },
             { "Morio's Mind - Gear - On TVs", "B1/J1" },
-            { "Morio's Mind - Gear - On House Above Right Path", "B2 | X2+B1+J1 & X3/NoLasers" },
+            { "Morio's Mind - Gear - On House Above Left Path", "B2 | X2+B1+J1 & X3/NoLasers" },
             { "Morio's Mind - Gear - Cloud Above Starting Area", "X1+B1 & X2/J1 | B2 & J1/X1 | X2+J2 | X3+J1" },
             { "Morio's Mind - Bunny - Lasagna Behind Starting Area", "X1+B1 & X2/J1 | B2 & J1/X1 | X2+J1" },
         };
@@ -8344,7 +8345,7 @@ namespace YellowTaxiAP
             new(GetDescription(nameof(FecalMattersRoundaboutHillTier1)), FecalMattersRoundaboutHillTier1),
             new(GetDescription(nameof(FecalMattersRoundaboutHillTier3)), FecalMattersRoundaboutHillTier3),
             new(GetDescription(nameof(FecalMattersBoostOrJump)), FecalMattersBoostOrJump),
-            new(GetDescription(nameof(FecalMattersBoostOrBackflip)), FecalMattersBoostOrBackflip),
+            new(GetDescription(nameof(FecalMattersBoost)), FecalMattersBoost),
             new(GetDescription(nameof(FecalMattersHighestGround)), FecalMattersHighestGround),
 
             // Flushed Away Areas
@@ -8777,7 +8778,7 @@ namespace YellowTaxiAP
                     FecalMattersRoundaboutHillTier1,
                     FecalMattersRoundaboutHillTier3,
                     FecalMattersBoostOrJump,
-                    FecalMattersBoostOrBackflip,
+                    FecalMattersBoost,
                     FecalMattersHighestGround,
                 ]
             },
@@ -10423,13 +10424,13 @@ namespace YellowTaxiAP
             {
                 GetDescription(nameof(FecalMattersBoostOrJump)),
                 [
-                    new RegionConnection(FecalMattersBoostOrBackflip, "X1/J2/B1"),
+                    new RegionConnection(FecalMattersBoost, "X1/B1"),
                 ]
             },
             {
-                GetDescription(nameof(FecalMattersBoostOrBackflip)),
+                GetDescription(nameof(FecalMattersBoost)),
                 [
-                    new RegionConnection(FecalMattersHighestGround, "J1 | X1+B1"),
+                    new RegionConnection(FecalMattersHighestGround, "X1/J1"),
                 ]
             },
             {
