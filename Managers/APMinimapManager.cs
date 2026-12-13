@@ -181,7 +181,7 @@ namespace YellowTaxiAP.Managers
                             if (kaizoLevel != Data.LevelId.L16_Rocket)
                             {
                                 self.isAreaUnlocked = Data.BunniesGetLevelCollectedNumber(kaizoLevel.Value) >=
-                                                      Data.BunniesGetLevelMaxNumber(kaizoLevel.Value);
+                                                      APPortalManager.GetPortalBunnyCost(kaizoLevel.Value);
                                 // Keep kaizo level declared if the level is locked, use that to update the title text later
                                 if (self.isAreaUnlocked)
                                 {
