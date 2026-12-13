@@ -147,8 +147,15 @@ namespace YellowTaxiAP.Managers
                         break;
                     case YTGVSlotData.SolidGearColorType.RandomPerGear:
                         myMeshRend.sharedMaterial = AssetLoadinator.ColorGearMaterial;
-                        myMeshRend.material.color = new Color(Random.Range(0.0f, 1.0f), Random.Range(0.0f, 1.0f),
+                        var gearColor = new Color(Random.Range(0.0f, 1.0f), Random.Range(0.0f, 1.0f),
                             Random.Range(0.0f, 1.0f), 1.0f);
+                        // Reduce odds of near-white gear by rerolling once
+                        if (gearColor.r > 0.9f && gearColor.g > 0.9f && gearColor.b > 0.9f)
+                        {
+                            gearColor = new Color(Random.Range(0.0f, 1.0f), Random.Range(0.0f, 1.0f),
+                                Random.Range(0.0f, 1.0f), 1.0f);
+                        }
+                        myMeshRend.material.color = gearColor;
                         lightSource?.color = myMeshRend.material.color;
                         break;
                 }
