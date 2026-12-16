@@ -212,11 +212,13 @@ namespace YellowTaxiAP.Archipelago
             GhostGreen,
             GhostGold,
             Custom,
+            RandomPerLoad,
+            RandomPerFlip,
         }
         
         public GlitchedTaxiSkinType GlitchedTaxiSkin { get; private set; }
 
-        public Color GlitchedTaxiCustomColor;
+        public Color? GlitchedTaxiCustomColor;
 
         public enum GearSkinType : long
         {
@@ -1096,10 +1098,19 @@ namespace YellowTaxiAP.Archipelago
                     case "time_attack_gold":
                         GlitchedTaxiSkin = GlitchedTaxiSkinType.GhostGold;
                         break;
+                    case "random_every_load":
+                    case "random_per_load":
+                        GlitchedTaxiSkin = GlitchedTaxiSkinType.RandomPerLoad;
+                        break;
+                    case "random_every_flip":
+                    case "random_per_flip":
+                        GlitchedTaxiSkin = GlitchedTaxiSkinType.RandomPerFlip;
+                        break;
                     default:
                         GlitchedTaxiSkin = GlitchedTaxiSkinType.Custom;
                         ColorUtility.TryParseHtmlString(slotData["glitched_taxi_skin_color"].ToString(),
-                            out GlitchedTaxiCustomColor);
+                            out var glitchedTaxiColor);
+                        GlitchedTaxiCustomColor = glitchedTaxiColor;
                         break;
                 }
             }

@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
+using YellowTaxiAP.Archipelago;
 using YellowTaxiAP.Managers;
 
 namespace YellowTaxiAP.Helpers
@@ -114,6 +115,42 @@ namespace YellowTaxiAP.Helpers
             }
             if (showImmediately)
                 PlayerScript.PlayerHatsRenderingUpdate();
+        }
+
+        public static void UpdateGlitchyTaxiMaterial(PlayerScript self)
+        {
+            if (Plugin.SlotData.GlitchedTaxiSkin == YTGVSlotData.GlitchedTaxiSkinType.Vanilla)
+                return;
+
+            var glitchedMaterial = self.matTaxiGlitchy;
+            switch (Plugin.SlotData.GlitchedTaxiSkin)
+            {
+                case YTGVSlotData.GlitchedTaxiSkinType.GhostGreen:
+                    glitchedMaterial.color = TaxiLocalGhost.color;
+                    break;
+                case YTGVSlotData.GlitchedTaxiSkinType.GhostGold:
+                    glitchedMaterial.color = TaxiDownloadedGhost.color;
+                    break;
+                case YTGVSlotData.GlitchedTaxiSkinType.Custom:
+                case YTGVSlotData.GlitchedTaxiSkinType.RandomPerFlip when Plugin.SlotData.GlitchedTaxiCustomColor.HasValue:
+                    if (Plugin.SlotData.GlitchedTaxiCustomColor.HasValue)
+                    {
+                        glitchedMaterial.color = Plugin.SlotData.GlitchedTaxiCustomColor.Value;
+                    }
+                    else
+                    {
+                        Plugin.BepinLogger.LogWarning("Glitched Taxi Color not loaded properly!");
+                    }
+                    break;
+                case YTGVSlotData.GlitchedTaxiSkinType.RandomPerLoad:
+                case YTGVSlotData.GlitchedTaxiSkinType.RandomPerFlip when !Plugin.SlotData.GlitchedTaxiCustomColor.HasValue:
+                    var randomColor = new Color(Random.Range(0.0f, 1.0f), Random.Range(0.0f, 1.0f), Random.Range(0.0f, 1.0f));
+                    glitchedMaterial.color = randomColor;
+                    Plugin.SlotData.GlitchedTaxiCustomColor = randomColor;
+                    break;
+            }
+
+            self.matTaxiGlitchy = self.matTaxiKeyGlitchy = self.matTaxiWheelsGlitchy = glitchedMaterial;
         }
     }
 }

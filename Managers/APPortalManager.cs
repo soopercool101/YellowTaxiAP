@@ -41,9 +41,17 @@ namespace YellowTaxiAP.Managers
         {
             var isOutro = self.outro;
             orig(self);
-            if (isOutro != self.outro && Plugin.SlotData.TaxiSkin < 1000 && Plugin.SlotData.TaxiSkin % 10 == 9)
+            if (isOutro != self.outro)
             {
-                TaxiSkins.LoadRandomTaxiSkin(true);
+                if (Plugin.SlotData.TaxiSkin < 1000 && Plugin.SlotData.TaxiSkin % 10 == 9)
+                {
+                    TaxiSkins.LoadRandomTaxiSkin(true);
+                }
+
+                if (Plugin.SlotData.GlitchedTaxiSkin == YTGVSlotData.GlitchedTaxiSkinType.RandomPerLoad)
+                {
+                    TaxiSkins.UpdateGlitchyTaxiMaterial(PlayerScript.instance);
+                }
             }
         }
 

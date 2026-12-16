@@ -243,11 +243,18 @@ namespace YellowTaxiAP.Managers
         private static bool _waitToRefreshSkin = false;
         private Texture[] PlayerScript_TaxiTextureGlassGet(On.PlayerScript.orig_TaxiTextureGlassGet orig, PlayerScript self)
         {
-            if (Plugin.SlotData.TaxiSkin > 1000)
+            if (Plugin.SlotData.TaxiSkin > 1000 ||
+                Plugin.SlotData.GlitchedTaxiSkin == YTGVSlotData.GlitchedTaxiSkinType.RandomPerFlip)
             {
                 if (!_waitToRefreshSkin && Sound.IsPlaying("SoundPlayerFlipOWillReady"))
                 {
-                    TaxiSkins.LoadRandomTaxiSkin();
+                    if (Plugin.SlotData.TaxiSkin > 1000)
+                        TaxiSkins.LoadRandomTaxiSkin();
+                    if (Plugin.SlotData.GlitchedTaxiSkin == YTGVSlotData.GlitchedTaxiSkinType.RandomPerFlip)
+                    {
+                        Plugin.SlotData.GlitchedTaxiCustomColor = null;
+                        TaxiSkins.UpdateGlitchyTaxiMaterial(self);
+                    }
                     _waitToRefreshSkin = true;
                 }
                 else if (_waitToRefreshSkin && !Sound.IsPlaying("SoundPlayerFlipOWillReady"))
