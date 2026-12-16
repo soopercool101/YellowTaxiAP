@@ -452,7 +452,7 @@ namespace YellowTaxiAP.Managers
 #if DEBUG
             if (DebugLocationHelper.Enabled)
             {
-                return self.coinIndex >= 0 && DebugLocationHelper.KnownIDs.Any(o => o.Item2.ContainsKey(GetIDString(self)));
+                return self.coinIndex < 0 || DebugLocationHelper.KnownIDs.Any(o => o.Item2.ContainsKey(GetIDString(self)));
             }
 #endif
             var id = GetID(self);
