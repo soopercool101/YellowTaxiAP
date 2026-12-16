@@ -482,12 +482,12 @@ namespace YellowTaxiAP
             { "0_03_00426", "Granny's Island - Coin on Hill By Cloro-Phil #7" },
             // Moveless requires a one-off bomb bounce and then requires precise air movement to reach this cliff face
             // If you mess up, you have to die to respawn the bomb
-            { "0_01_00018", "Granny's Island - Gear - From MMA Champion" },
-            { "0_03_00706", "Granny's Island - Coin Near MMA Champion #1" },
-            { "0_03_00705", "Granny's Island - Coin Near MMA Champion #2" },
-            { "0_03_00703", "Granny's Island - Coin Near MMA Champion #3" },
-            { "0_03_00702", "Granny's Island - Coin Near MMA Champion #4" },
-            { "0_03_00704", "Granny's Island - Coin Bag Near MMA Champion" },
+            { "0_01_00018", "Granny's Island - Gear - From 3 Times MMA World Champion!" },
+            { "0_03_00706", "Granny's Island - Coin Near 3 Times MMA World Champion! #1" },
+            { "0_03_00705", "Granny's Island - Coin Near 3 Times MMA World Champion! #2" },
+            { "0_03_00703", "Granny's Island - Coin Near 3 Times MMA World Champion! #3" },
+            { "0_03_00702", "Granny's Island - Coin Near 3 Times MMA World Champion! #4" },
+            { "0_03_00704", "Granny's Island - Coin Bag Near 3 Times MMA World Champion!" },
             // Repeatable but long-distance Bomb Luring
             { "0_03_00422", "Granny's Island - Coin in Beach Cove #1" },
             { "0_03_00421", "Granny's Island - Coin in Beach Cove #2" },
