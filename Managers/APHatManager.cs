@@ -202,6 +202,9 @@ namespace YellowTaxiAP.Managers
 
         private void HatBuyScript_OnTriggerEnter(On.HatBuyScript.orig_OnTriggerEnter orig, HatBuyScript self, Collider other)
         {
+            if (self.disabled || !Tick.IsGameRunning || self.buyDelay > 0.0 || !PlayerScript.instance || !(other.gameObject == PlayerScript.instance.gameObject))
+                return;
+
             if (!self.versioneArmadio && !CanPurchaseHats)
             {
                 if (self.rotationSpd > 1.0)
@@ -216,9 +219,6 @@ namespace YellowTaxiAP.Managers
                 orig(self, other);
                 return;
             }
-
-            if (self.disabled || !Tick.IsGameRunning || self.buyDelay > 0.0 || !(other.gameObject == PlayerScript.instance.gameObject) || !(PlayerScript.instance != null))
-                return;
 #if DEBUG
             var str_id = $"{(int)GameplayMaster.instance.levelId}_{Identifiers.HAT_ID:D2}_{(int)self.myHatKind:D5}";
             DebugLocationHelper.CheckLocation("hat", str_id);
