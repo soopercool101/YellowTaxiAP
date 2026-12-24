@@ -7244,11 +7244,661 @@ namespace YellowTaxiAP
             { "13_09_00335", "Observing - Checkpoint Under Arch Near Start" },
             { "13_21_00002", "Observing - Cheese Near Arch Near Start" },
             { "13_03_00289", "Observing - Chest on Lone Tower Near Start" },
+            { "13_03_00162", "Observing - Chest on Small Tower Left of Entrance" }
+        };
+
+        [Description("Observing - Entry Archway")]
+        public static Dictionary<string, string> ObservingEntranceArchway = new()
+        {
+            { "13_03_00136", "Observing - Coin on Entry Archway #1" },
+            { "13_03_00135", "Observing - Coin on Entry Archway #2" },
+            { "13_03_00134", "Observing - Coin on Entry Archway #3" },
+            { "13_03_00139", "Observing - Coin Bag on Entry Archway #1" },
+            { "13_02_00000", "Observing - Bunny - Entry Archway" },
+            { "13_03_00137", "Observing - Coin Bag on Entry Archway #2" },
+            { "13_03_00142", "Observing - Coin on Entry Archway #4" },
+            { "13_03_00141", "Observing - Coin on Entry Archway #5" },
+            { "13_03_00140", "Observing - Coin on Entry Archway #6" },
+        };
+
+        [Description("Observing - Low Walls")]
+        public static Dictionary<string, string> ObservingLowWalls = new()
+        {
+            { "13_03_00075", "Observing - Coin on Lower Pillar Outside Walls #1" },
+            { "13_03_00078", "Observing - Coin on Lower Pillar Outside Walls #2" },
+            { "13_03_00077", "Observing - Coin on Lower Pillar Outside Walls #3" },
+            { "13_03_00076", "Observing - Coin on Lower Pillar Outside Walls #4" },
+            { "13_03_00079", "Observing - Coin on Lower Pillar Outside Walls #5" },
+            { "13_03_00091", "Observing - Coin on Higher Pillar Outside Walls #1" },
+            { "13_03_00094", "Observing - Coin on Higher Pillar Outside Walls #2" },
+            { "13_03_00093", "Observing - Coin Bag on Higher Pillar Outside Walls" },
+            { "13_03_00092", "Observing - Coin on Higher Pillar Outside Walls #3" },
+            { "13_03_00095", "Observing - Coin on Higher Pillar Outside Walls #4" },
+        };
+
+        [Description("Observing - Wall Section Nearest Rocky Cliff Area")]
+        public static Dictionary<string, string> ObservingWallSectionNearCliff = new()
+        {
+            { "13_03_00173", "Observing - Coin on Wall Section Nearest Rocky Cliff Area #1" },
+            { "13_03_00175", "Observing - Coin on Wall Section Nearest Rocky Cliff Area #2" },
+            { "13_03_00177", "Observing - Coin on Wall Section Nearest Rocky Cliff Area #3" },
+            { "13_03_00179", "Observing - Coin on Wall Section Nearest Rocky Cliff Area #4" },
+            { "13_03_00181", "Observing - Coin on Wall Section Nearest Rocky Cliff Area #5" },
+            { "13_03_00183", "Observing - Coin on Wall Section Nearest Rocky Cliff Area #6" },
+            { "13_03_00185", "Observing - Coin on Wall Section Nearest Rocky Cliff Area #7" },
+            { "13_03_00187", "Observing - Coin on Wall Section Nearest Rocky Cliff Area #8" },
+            { "13_03_00189", "Observing - Coin on Wall Section Nearest Rocky Cliff Area #9" },
+            { "13_03_00191", "Observing - Coin on Wall Section Nearest Rocky Cliff Area #10" },
+            { "13_03_00193", "Observing - Coin on Wall Section Nearest Rocky Cliff Area #11" },
+        };
+
+        [Description("Observing - Inside the Walls")]
+        public static Dictionary<string, string> ObservingInsideTheWalls = new()
+        {
+            { "13_03_00036", "Observing - Coin Inside the Castle Walls #1" },
+            { "13_03_00040", "Observing - Coin Inside the Castle Walls #2" },
+            { "13_03_00035", "Observing - Coin Inside the Castle Walls #3" },
+            { "13_03_00044", "Observing - Coin Inside the Castle Walls #4" },
+            { "13_03_00039", "Observing - Coin Inside the Castle Walls #5" },
+            { "13_03_00034", "Observing - Coin Inside the Castle Walls #6" },
+            { "13_03_00048", "Observing - Coin Inside the Castle Walls #7" },
+            { "13_03_00043", "Observing - Coin Inside the Castle Walls #8" },
+            { "13_03_00038", "Observing - Coin Inside the Castle Walls #9" },
+            { "13_03_00033", "Observing - Coin Inside the Castle Walls #10" },
+            { "13_03_00047", "Observing - Coin Inside the Castle Walls #11" },
+            { "13_03_00042", "Observing - Coin Inside the Castle Walls #12" },
+            { "13_03_00037", "Observing - Coin Inside the Castle Walls #13" },
+            { "13_03_00046", "Observing - Coin Inside the Castle Walls #14" },
+            { "13_03_00041", "Observing - Coin Inside the Castle Walls #15" },
+            { "13_03_00045", "Observing - Coin Inside the Castle Walls #16" },
+            { "13_21_00004", "Observing - Cheese Inside the Castle Walls" },
+        };
+
+        [Description("Observing - Cliff Outcrop")]
+        public static Dictionary<string, string> ObservingCliffOutcrop = new()
+        {
+            { "13_03_00230", "Observing - Coin in Square on Upper Rocky Cliff Area #1" },
+            { "13_03_00229", "Observing - Coin in Square on Upper Rocky Cliff Area #2" },
+            { "13_03_00228", "Observing - Coin in Square on Upper Rocky Cliff Area #3" },
+            { "13_03_00227", "Observing - Coin in Square on Upper Rocky Cliff Area #4" },
+            { "13_03_00226", "Observing - Coin in Square on Upper Rocky Cliff Area #5" },
+            { "13_03_00235", "Observing - Coin in Square on Upper Rocky Cliff Area #6" },
+            { "13_03_00234", "Observing - Coin in Square on Upper Rocky Cliff Area #7" },
+            { "13_03_00233", "Observing - Coin in Square on Upper Rocky Cliff Area #8" },
+            { "13_03_00232", "Observing - Coin in Square on Upper Rocky Cliff Area #9" },
+            { "13_03_00231", "Observing - Coin in Square on Upper Rocky Cliff Area #10" },
+            { "13_03_00241", "Observing - Coin in Square on Upper Rocky Cliff Area #11" },
+            { "13_03_00240", "Observing - Coin in Square on Upper Rocky Cliff Area #12" },
+            { "13_03_00239", "Observing - Coin in Square on Upper Rocky Cliff Area #13" },
+            { "13_03_00238", "Observing - Coin in Square on Upper Rocky Cliff Area #14" },
+            { "13_03_00237", "Observing - Coin in Square on Upper Rocky Cliff Area #15" },
+            { "13_03_00247", "Observing - Coin in Square on Upper Rocky Cliff Area #16" },
+            { "13_03_00246", "Observing - Coin in Square on Upper Rocky Cliff Area #17" },
+            { "13_03_00245", "Observing - Coin in Square on Upper Rocky Cliff Area #18" },
+            { "13_03_00244", "Observing - Coin in Square on Upper Rocky Cliff Area #19" },
+            { "13_03_00243", "Observing - Coin in Square on Upper Rocky Cliff Area #20" },
+            { "13_03_00253", "Observing - Coin in Square on Upper Rocky Cliff Area #21" },
+            { "13_03_00252", "Observing - Coin in Square on Upper Rocky Cliff Area #22" },
+            { "13_03_00251", "Observing - Coin in Square on Upper Rocky Cliff Area #23" },
+            { "13_03_00250", "Observing - Coin in Square on Upper Rocky Cliff Area #24" },
+            { "13_03_00249", "Observing - Coin in Square on Upper Rocky Cliff Area #25" },
+            { "13_03_00236", "Observing - Coin Under Gears on Upper Rocky Cliff Area #1" },
+            { "13_03_00242", "Observing - Coin Under Gears on Upper Rocky Cliff Area #2" },
+            { "13_03_00248", "Observing - Coin Under Gears on Upper Rocky Cliff Area #3" },
+            { "13_03_00254", "Observing - Coin Under Gears on Upper Rocky Cliff Area #4" },
+            { "13_03_00255", "Observing - Coin Under Gears on Upper Rocky Cliff Area #5" },
+            { "13_03_00262", "Observing - Coin Under Bridge on Upper Rocky Cliff Area #1" },
+            { "13_03_00261", "Observing - Coin Under Bridge on Upper Rocky Cliff Area #2" },
+            { "13_03_00260", "Observing - Coin Under Bridge on Upper Rocky Cliff Area #3" },
+            { "13_03_00259", "Observing - Coin Under Bridge on Upper Rocky Cliff Area #4" },
+            { "13_03_00258", "Observing - Coin Under Bridge on Upper Rocky Cliff Area #5" },
+            { "13_03_00257", "Observing - Coin Under Bridge on Upper Rocky Cliff Area #6" },
+            { "13_03_00256", "Observing - Coin Under Bridge on Upper Rocky Cliff Area #7" },
+            { "13_21_00001", "Observing - Cheese Near Ocean on Upper Rocky Cliff Area" },
+            { "13_21_00003", "Observing - Cheese Near Castle on Upper Rocky Cliff Area" },
+            { "13_03_00263", "Observing - Chest on Gears Behind Castle" },
+        };
+
+        [Description("Observing - Flat-Topped Towers Above Cliff Area")]
+        public static Dictionary<string, string> ObservingFlatTowersAboveCliffArea = new()
+        {
+            { "13_03_00340", "Observing - Coin on Tower Above Upper Rocky Cliff Area #1" },
+            { "13_03_00343", "Observing - Coin on Tower Above Upper Rocky Cliff Area #2" },
+            { "13_03_00341", "Observing - Coin on Tower Above Upper Rocky Cliff Area #3" },
+            { "13_03_00344", "Observing - Coin on Tower Above Upper Rocky Cliff Area #4" },
+            { "13_03_00300", "Observing - Coin Bag on Wall Flat-Topped Tower" },
+        };
+
+        [Description("Observing - Tower Hat")]
+        public static Dictionary<string, string> ObservingTowerHat = new()
+        {
+            { "13_07_00031", "Purchase Tower Hat" },
+        };
+
+        [Description("Observing - The Green Place Exit Platform")]
+        public static Dictionary<string, string> ObservingGreenPlaceExitPlatform = new()
+        {
+            { "13_09_00640", "Observing - Checkpoint - Near The Green Place Exit" },
+            { "13_03_00419", "Observing - Coin on Bridge Leading From The Green Place Exit #1" },
+            { "13_03_00418", "Observing - Coin on Bridge Leading From The Green Place Exit #2" },
+            { "13_03_00417", "Observing - Coin on Bridge Leading From The Green Place Exit #3" },
+            { "13_03_00416", "Observing - Coin on Bridge Leading From The Green Place Exit #4" },
+            { "13_03_00415", "Observing - Coin on Bridge Leading From The Green Place Exit #5" },
+            { "13_03_00414", "Observing - Coin on Bridge Leading From The Green Place Exit #6" },
+            { "13_03_00413", "Observing - Coin on Bridge Leading From The Green Place Exit #7" },
+            { "13_03_00412", "Observing - Coin on Bridge Leading From The Green Place Exit #8" },
+            { "13_03_00411", "Observing - Coin on Bridge Leading From The Green Place Exit #9" },
+            { "13_03_00410", "Observing - Coin on Bridge Leading From The Green Place Exit #10" },
+            { "13_03_00409", "Observing - Coin Bag on Bridge Leading From The Green Place Exit" },
+            { "13_03_00376", "Observing - Chest on Wall Tower Behind Castle" },
+        };
+
+        [Description("Observing - Broken Bridge")]
+        public static Dictionary<string, string> ObservingBrokenBridge = new()
+        {
+            { "13_03_00407", "Observing - Coin on Broken Bridge Towards Telescope #1" },
+            { "13_03_00406", "Observing - Coin on Broken Bridge Towards Telescope #2" },
+            { "13_03_00405", "Observing - Coin on Broken Bridge Towards Telescope #3" },
+            { "13_03_00404", "Observing - Coin on Broken Bridge Towards Telescope #4" },
+            { "13_03_00403", "Observing - Coin on Broken Bridge Towards Telescope #5" },
+            { "13_03_00402", "Observing - Coin on Broken Bridge Towards Telescope #6" },
+            { "13_03_00401", "Observing - Coin on Broken Bridge Towards Telescope #7" },
+            { "13_03_00400", "Observing - Coin on Broken Bridge Towards Telescope #8" },
+            { "13_03_00399", "Observing - Coin on Broken Bridge Towards Telescope #9" },
+            { "13_03_00398", "Observing - Coin on Broken Bridge Towards Telescope #10" },
+            { "13_01_00005", "Observing - Gear - Tower on Telescope Platform" }
+        };
+
+        [Description("Observing - Telescope Platform")]
+        public static Dictionary<string, string> ObservingTelescopePlatform = new()
+        {
+            { "13_03_00397", "Observing - Coin on Telescope Platform #1" },
+            { "13_03_00396", "Observing - Coin on Telescope Platform #2" },
+            { "13_03_00395", "Observing - Coin on Telescope Platform #3" },
+            { "13_03_00394", "Observing - Coin on Telescope Platform #4" },
+            { "13_03_00393", "Observing - Coin on Telescope Platform #5" },
+            { "13_03_00392", "Observing - Coin on Telescope Platform #6" },
+            { "13_03_00391", "Observing - Coin on Telescope Platform #7" },
+            { "13_03_00390", "Observing - Coin on Telescope Platform #8" },
+            { "13_03_00389", "Observing - Coin on Telescope Platform #9" },
+            { "13_03_00388", "Observing - Coin on Telescope Platform #10" },
+            { "13_21_00005", "Observing - Cheese on Telescope Platform" },
+        };
+
+        [Description("Observing - Rooftop Area")]
+        public static Dictionary<string, string> ObservingRooftopArea = new()
+        {
+            { "13_01_00003", "Observing - Gear - Small Tower on Side of Castle" },
+            { "13_21_00000", "Observing - Cheese on Castle Roof" },
+            { "13_03_00442", "Observing - Coin on Castle Roof #1" },
+            { "13_03_00443", "Observing - Coin on Castle Roof #2" },
+            { "13_03_00444", "Observing - Coin on Castle Roof #3" },
+            { "13_03_00445", "Observing - Coin on Castle Roof #4" },
+            { "13_03_00446", "Observing - Coin on Castle Roof #5" },
+            { "13_03_00447", "Observing - Coin on Castle Roof #6" },
+            { "13_03_00448", "Observing - Coin on Castle Roof #7" },
+            { "13_03_00449", "Observing - Coin on Castle Roof #8" },
+            { "13_03_00450", "Observing - Coin on Castle Roof #9" },
+            { "13_03_00451", "Observing - Coin on Castle Roof #10" },
+            { "13_03_00452", "Observing - Coin on Castle Roof #11" },
+            { "13_03_00431", "Observing - Coin on Castle Roof #12" },
+            { "13_03_00432", "Observing - Coin on Castle Roof #13" },
+            { "13_03_00433", "Observing - Coin on Castle Roof #14" },
+            { "13_03_00434", "Observing - Coin on Castle Roof #15" },
+            { "13_03_00435", "Observing - Coin on Castle Roof #16" },
+            { "13_03_00436", "Observing - Coin on Castle Roof #17" },
+            { "13_03_00437", "Observing - Coin on Castle Roof #18" },
+            { "13_03_00438", "Observing - Coin on Castle Roof #19" },
+            { "13_03_00439", "Observing - Coin on Castle Roof #20" },
+            { "13_03_00440", "Observing - Coin on Castle Roof #21" },
+            { "13_03_00441", "Observing - Coin on Castle Roof #22" },
+            { "13_03_00420", "Observing - Coin on Castle Roof #23" },
+            { "13_03_00421", "Observing - Coin on Castle Roof #24" },
+            { "13_03_00422", "Observing - Coin on Castle Roof #25" },
+            { "13_03_00423", "Observing - Coin on Castle Roof #26" },
+            { "13_03_00424", "Observing - Coin on Castle Roof #27" },
+            { "13_03_00425", "Observing - Coin on Castle Roof #28" },
+            { "13_03_00426", "Observing - Coin on Castle Roof #29" },
+            { "13_03_00427", "Observing - Coin on Castle Roof #30" },
+            { "13_03_00428", "Observing - Coin on Castle Roof #31" },
+            { "13_03_00429", "Observing - Coin on Castle Roof #32" },
+            { "13_03_00430", "Observing - Coin on Castle Roof #33" },
+            { "13_01_00002", "Observing - Gear - Side Tower Near The Green Place Exit" },
+            { "13_03_00459", "Observing - Coin on Castle Rooftop Tower" },
+        };
+
+        [Description("Observing - Castle Rooftop Lower Towers")]
+        public static Dictionary<string, string> ObservingCastleRooftopLowerTowers = new()
+        {
+            { "13_02_00001", "Observing - Bunny - Tower Near The Green Place Exit" },
+            { "13_03_00461", "Observing - Coin Bag on Castle Rooftop Tower #1" },
+            { "13_03_00460", "Observing - Coin Bag on Castle Rooftop Tower #2" },
+        };
+
+        [Description("Observing - Castle Rooftop Upper Towers")]
+        public static Dictionary<string, string> ObservingCastleRooftopUpperTowers = new()
+        {
+            { "13_03_00462", "Observing - Chest on Castle Rooftop Tower" },
+            { "13_01_00004", "Observing - Gear - Top of the Castle" },
+            { "13_01_00012", "Observing - Gear - Lone Tower in the Sea" },
+        };
+
+        [Description("The Green Place - Lower Floors")]
+        public static Dictionary<string, string> TheGreenPlaceLowerFloors = new()
+        {
+            { "13_03_00010", "The Green Place - Coin Bag in Back of Entrance Room #1" },
+            { "13_03_00009", "The Green Place - Coin in Back of Entrance Room #1" },
+            { "13_03_00008", "The Green Place - Coin in Back of Entrance Room #2" },
+            { "13_03_00007", "The Green Place - Coin Bag in Back of Entrance Room #2" },
+            { "13_03_00006", "The Green Place - Coin in Back of Entrance Room #3" },
+            { "13_03_00005", "The Green Place - Coin in Back of Entrance Room #4" },
+            { "13_03_00004", "The Green Place - Coin Bag in Back of Entrance Room #3" },
+            { "13_03_00003", "The Green Place - Coin on Ramp to Second Floor #1" },
+            { "13_03_00071", "The Green Place - Coin on Ramp to Second Floor #2" },
+            { "13_03_00074", "The Green Place - Coin on Ramp to Second Floor #3" },
+            { "13_03_00081", "The Green Place - Coin on Ramp to Second Floor #4" },
+            { "13_03_00090", "The Green Place - Coin on Ramp to Second Floor #5" },
+            { "13_03_00096", "The Green Place - Coin on Ramp to Second Floor #6" },
+            { "13_03_00108", "The Green Place - Coin on Ramp to Second Floor #7" },
+            { "13_03_00109", "The Green Place - Coin on First Collapsing Platform Bridge #1" },
+            { "13_03_00110", "The Green Place - Coin on First Collapsing Platform Bridge #2" },
+            { "13_03_00111", "The Green Place - Coin on First Collapsing Platform Bridge #3" },
+            { "13_03_00112", "The Green Place - Coin on First Collapsing Platform Bridge #4" },
+            { "13_03_00113", "The Green Place - Coin on First Collapsing Platform Bridge #5" },
+            { "13_09_00055", "The Green Place - Checkpoint" },
+            { "13_03_00114", "The Green Place - Coin on Right Collapsing Platform Bridge After Checkpoint #1" },
+            { "13_03_00115", "The Green Place - Coin on Right Collapsing Platform Bridge After Checkpoint #2" },
+            { "13_03_00116", "The Green Place - Coin on Right Collapsing Platform Bridge After Checkpoint #3" },
+            { "13_03_00117", "The Green Place - Coin on Right Collapsing Platform Bridge After Checkpoint #4" },
+            { "13_03_00118", "The Green Place - Coin on Right Collapsing Platform Bridge After Checkpoint #5" },
+            { "13_03_00119", "The Green Place - Coin on Right Collapsing Platform Bridge After Checkpoint #6" },
+            { "13_03_00120", "The Green Place - Coin on Right Collapsing Platform Bridge After Checkpoint #7" },
+            { "13_03_00121", "The Green Place - Coin on Left Collapsing Platform Bridge After Checkpoint #1" },
+            { "13_03_00127", "The Green Place - Coin on Left Collapsing Platform Bridge After Checkpoint #2" },
+            { "13_03_00128", "The Green Place - Coin on Left Collapsing Platform Bridge After Checkpoint #3" },
+            { "13_03_00129", "The Green Place - Coin on Left Collapsing Platform Bridge After Checkpoint #4" },
+            { "13_03_00130", "The Green Place - Coin on Left Collapsing Platform Bridge After Checkpoint #5" },
+            { "13_03_00131", "The Green Place - Coin on Left Collapsing Platform Bridge After Checkpoint #6" },
+            { "13_03_00132", "The Green Place - Coin on Left Collapsing Platform Bridge After Checkpoint #7" },
+            { "13_01_00006", "The Green Place - Gear - On Bookcase on Ground Floor" },
+        };
+
+        [Description("The Green Place - Ground Floor Left Bookcase")]
+        public static Dictionary<string, string> TheGreenPlaceGroundFloorLeftBookcase = new()
+        {
+            { "13_03_00085", "The Green Place - Coin on Bookcase Left of Entrance #1" },
+            { "13_03_00086", "The Green Place - Coin on Bookcase Left of Entrance #2" },
+            { "13_03_00087", "The Green Place - Coin on Bookcase Left of Entrance #3" },
+            { "13_03_00088", "The Green Place - Coin on Bookcase Left of Entrance #4" },
+            { "13_03_00089", "The Green Place - Coin on Bookcase Left of Entrance #5" },
+        };
+
+        [Description("The Green Place - Ground Floor Right Bookcases")]
+        public static Dictionary<string, string> TheGreenPlaceGroundFloorRightBookcases = new()
+        {
+            { "13_03_00082", "The Green Place - Chest on Bookcase Right of Entrance" },
+            { "13_03_00083", "The Green Place - Coin Bag on Bookcase Right of Entrance #1" },
+            { "13_03_00084", "The Green Place - Coin Bag on Bookcase Right of Entrance #2" },
+            { "13_03_00100", "The Green Place - Coin on Ground Floor Bookcase Near Ramp #1" },
+            { "13_03_00099", "The Green Place - Coin on Ground Floor Bookcase Near Ramp #2" },
+            { "13_03_00098", "The Green Place - Coin on Ground Floor Bookcase Near Ramp #3" },
+            { "13_03_00103", "The Green Place - Coin on Ground Floor Bookcase Near Ramp #4" },
+            { "13_03_00102", "The Green Place - Coin on Ground Floor Bookcase Near Ramp #5" },
+            { "13_03_00101", "The Green Place - Coin on Ground Floor Bookcase Near Ramp #6" },
+            { "13_03_00106", "The Green Place - Coin on Ground Floor Bookcase Near Ramp #7" },
+            { "13_03_00105", "The Green Place - Coin on Ground Floor Bookcase Near Ramp #8" },
+            { "13_03_00104", "The Green Place - Coin on Ground Floor Bookcase Near Ramp #9" },
+        };
+
+        [Description("The Green Place - Secret Library")]
+        public static Dictionary<string, string> TheGreenPlaceSecretLibrary = new()
+        {
+            { string.Empty, nameof(TheGreenPlaceSecretLibrary) + " - !PLACEHOLDER!" }
+        };
+
+        [Description("The Green Place - Secret Library First Bookcase")]
+        public static Dictionary<string, string> TheGreenPlaceSecretLibraryFirstBookcase = new()
+        {
+            { string.Empty, nameof(TheGreenPlaceSecretLibraryFirstBookcase) + " - !PLACEHOLDER!" }
+        };
+
+        [Description("The Green Place - Secret Library High Ground")]
+        public static Dictionary<string, string> TheGreenPlaceSecretLibraryHighGround = new()
+        {
+            { string.Empty, nameof(TheGreenPlaceSecretLibraryHighGround) + " - !PLACEHOLDER!" }
+        };
+
+        [Description("The Green Place - Middle Floors")]
+        public static Dictionary<string, string> TheGreenPlaceMiddleFloors = new()
+        {
+            { "13_03_00218", "The Green Place - Coin on Middle Floor #1" },
+            { "13_03_00219", "The Green Place - Coin on Middle Floor #2" },
+            { "13_03_00220", "The Green Place - Coin on Middle Floor #3" },
+            { "13_03_00221", "The Green Place - Coin on Middle Floor #4" },
+            { "13_03_00222", "The Green Place - Coin on Middle Floor #5" },
+            { "13_03_00223", "The Green Place - Coin on Middle Floor #6" },
+            { "13_03_00224", "The Green Place - Coin on Middle Floor #7" },
+            { "13_03_00225", "The Green Place - Coin on Middle Floor #8" },
+            { "13_03_00284", "The Green Place - Coin on Right Collapsing Platform to Top Floor #1" },
+            { "13_03_00285", "The Green Place - Coin on Right Collapsing Platform to Top Floor #2" },
+            { "13_03_00297", "The Green Place - Coin on Left Collapsing Platform to Top Floor #1" },
+            { "13_03_00299", "The Green Place - Coin on Left Collapsing Platform to Top Floor #2" },
+        };
+
+        [Description("The Green Place - Middle Floors High Ground")]
+        public static Dictionary<string, string> TheGreenPlaceMiddleFloorsHighGround = new()
+        {
+            { "13_01_00007", "The Green Place - Gear - In the Air in Passageway" },
+            { "13_07_00030", "Purchase Moon Globe Hat" },
+        };
+
+        [Description("The Green Place - Upper Floors")]
+        public static Dictionary<string, string> TheGreenPlaceUpperFloors = new()
+        {
+            { "13_03_00302", "The Green Place - Coin Left of Upper Floor Globes #1" },
+            { "13_03_00307", "The Green Place - Coin Left of Upper Floor Globes #2" },
+            { "13_03_00312", "The Green Place - Coin Left of Upper Floor Globes #3" },
+            { "13_03_00303", "The Green Place - Coin Left of Upper Floor Globes #4" },
+            { "13_03_00308", "The Green Place - Coin Left of Upper Floor Globes #5" },
+            { "13_03_00313", "The Green Place - Coin Left of Upper Floor Globes #6" },
+            { "13_03_00304", "The Green Place - Coin Left of Upper Floor Globes #7" },
+            { "13_03_00309", "The Green Place - Coin Left of Upper Floor Globes #8" },
+            { "13_03_00314", "The Green Place - Coin Left of Upper Floor Globes #9" },
+            { "13_03_00305", "The Green Place - Coin Left of Upper Floor Globes #10" },
+            { "13_03_00310", "The Green Place - Coin Left of Upper Floor Globes #11" },
+            { "13_03_00315", "The Green Place - Coin Left of Upper Floor Globes #12" },
+            { "13_03_00306", "The Green Place - Coin Left of Upper Floor Globes #13" },
+            { "13_03_00311", "The Green Place - Coin Left of Upper Floor Globes #14" },
+            { "13_03_00316", "The Green Place - Coin Left of Upper Floor Globes #15" },
+            { "13_03_00318", "The Green Place - Coin Right of Upper Floor Globes #1" },
+            { "13_03_00323", "The Green Place - Coin Right of Upper Floor Globes #2" },
+            { "13_03_00328", "The Green Place - Coin Right of Upper Floor Globes #3" },
+            { "13_03_00319", "The Green Place - Coin Right of Upper Floor Globes #4" },
+            { "13_03_00324", "The Green Place - Coin Right of Upper Floor Globes #5" },
+            { "13_03_00329", "The Green Place - Coin Right of Upper Floor Globes #6" },
+            { "13_03_00320", "The Green Place - Coin Right of Upper Floor Globes #7" },
+            { "13_03_00325", "The Green Place - Coin Right of Upper Floor Globes #8" },
+            { "13_03_00330", "The Green Place - Coin Right of Upper Floor Globes #9" },
+            { "13_03_00321", "The Green Place - Coin Right of Upper Floor Globes #10" },
+            { "13_03_00326", "The Green Place - Coin Right of Upper Floor Globes #11" },
+            { "13_03_00331", "The Green Place - Coin Right of Upper Floor Globes #12" },
+            { "13_03_00322", "The Green Place - Coin Right of Upper Floor Globes #13" },
+            { "13_03_00327", "The Green Place - Coin Right of Upper Floor Globes #14" },
+            { "13_03_00332", "The Green Place - Coin Right of Upper Floor Globes #15" },
+            { "13_03_00365", "The Green Place - Coin Leading to Exit #1" },
+            { "13_03_00366", "The Green Place - Coin Leading to Exit #2" },
+            { "13_03_00367", "The Green Place - Coin Leading to Exit #3" },
+            { "13_03_00368", "The Green Place - Coin Leading to Exit #4" },
+            { "13_03_00369", "The Green Place - Coin Leading to Exit #5" },
+        };
+
+        [Description("The Green Place - Upper Floors High Ground")]
+        public static Dictionary<string, string> TheGreenPlaceUpperFloorsHighGround = new()
+        {
+            { "13_03_00288", "The Green Place - Coin on Bookcase on Middle Floor #1" },
+            { "13_03_00287", "The Green Place - Coin Bag on Bookcase on Middle Floor" },
+            { "13_03_00286", "The Green Place - Coin on Bookcase on Middle Floor #2" },
+            { "13_01_00008", "The Green Place - Gear - On Top of Moon Globe" },
+            { "13_03_00384", "The Green Place - Coin on Left Collapsing Plaform Path on Top Floor #1" },
+            { "13_03_00383", "The Green Place - Coin on Left Collapsing Plaform Path on Top Floor #2" },
+            { "13_03_00382", "The Green Place - Coin on Left Collapsing Plaform Path on Top Floor #3" },
+            { "13_03_00386", "The Green Place - Coin Bag on Left Collapsing Plaform Path on Top Floor" },
+            { "13_03_00380", "The Green Place - Coin on Right Collapsing Platform Path on Top Floor #1" },
+            { "13_03_00379", "The Green Place - Coin on Right Collapsing Platform Path on Top Floor #2" },
+            { "13_03_00378", "The Green Place - Coin on Right Collapsing Platform Path on Top Floor #3" },
+            { "13_03_00385", "The Green Place - Coin Bag on Right Collapsing Platform Path on Top Floor" },
+            { "13_01_00009", "The Green Place - Gear - Ledge on Top Floor" },
+        };
+
+        [Description("Rooftops - Starting Area")]
+        public static Dictionary<string, string> RooftopsStartingArea = new()
+        {
+            { "13_09_01775", "Rooftops - Checkpoint Near Start" },
+            { "13_02_00002", "Rooftops - Bunny - On Entrance" }
+        };
+
+        [Description("Rooftops - Roof in Front of Start")]
+        public static Dictionary<string, string> RooftopsRoofInFrontOfStart = new()
+        {
+            { "13_03_00001", "Rooftops - Coin on Roof in Front of Start #1" },
+            { "13_03_00002", "Rooftops - Coin on Roof in Front of Start #2" },
+            { "13_03_00070", "Rooftops - Coin on Roof in Front of Start #3" },
+            { "13_03_00072", "Rooftops - Coin Bag on Roof in Front of Start" },
+        };
+
+        [Description("Rooftops - Final Collapsing Bridge Area")]
+        public static Dictionary<string, string> RooftopsFinalCollapsingBridgeArea = new()
+        {
+            { "13_03_00050", "Rooftops - Coin on Collapsing Platform Bridge #1" },
+            { "13_03_00051", "Rooftops - Coin on Collapsing Platform Bridge #2" },
+            { "13_03_00052", "Rooftops - Coin on Collapsing Platform Bridge #3" },
+            { "13_03_00053", "Rooftops - Coin on Collapsing Platform Bridge #4" },
+            { "13_03_00054", "Rooftops - Coin on Collapsing Platform Bridge #5" },
+            { "13_03_00055", "Rooftops - Coin on Collapsing Platform Bridge #6" },
+            { "13_03_00056", "Rooftops - Coin on Collapsing Platform Bridge #7" },
+            { "13_03_00057", "Rooftops - Coin on Collapsing Platform Bridge #8" },
+            { "13_03_00058", "Rooftops - Coin on Collapsing Platform Bridge #9" },
+            { "13_03_00059", "Rooftops - Coin on Collapsing Platform Bridge #10" },
+            { "13_03_00060", "Rooftops - Coin on Collapsing Platform Bridge #11" },
+            { "13_03_00061", "Rooftops - Coin on Collapsing Platform Bridge #12" },
+            { "13_03_00062", "Rooftops - Coin on Collapsing Platform Bridge #13" },
+            { "13_03_00063", "Rooftops - Coin on Collapsing Platform Bridge #14" },
+            { "13_03_00064", "Rooftops - Coin on Collapsing Platform Bridge #15" },
+            { "13_03_00065", "Rooftops - Coin on Collapsing Platform Bridge #16" },
+            { "13_03_00067", "Rooftops - Coin on Lone Collapsing Platform #1" },
+            { "13_03_00068", "Rooftops - Coin on Lone Collapsing Platform #2" },
+            { "13_03_00069", "Rooftops - Coin on Lone Collapsing Platform #3" },
+            { "13_01_00011", "Rooftops - Gear - Near Collapsing Platforms" },
         };
 
         public static Dictionary<string, string> RuinedObservatorySpecialRules = new()
         {
-            { "Observing - Chest on Lone Tower Near Start", "B1 & GP/J1 | GP+J2" },
+            { "Observing - Chest on Lone Tower Near Start", "B1 & X1/GP/J1 | GP+J2" },
+            { "Observing - Chest on Small Tower Left of Entrance", "X1 & J1/B1 | GP | X-1+J2" },
+            { "Observing - Chest on Gears Behind Castle", $"GP/J1 | X1+B1 | X1+{{{GetDescription(nameof(ObservingGreenPlaceExitPlatform))}}}" },
+            { "Observing - Gear - Side Tower Near The Green Place Exit", "GP/B1/J1" },
+            { "Observing - Coin on Castle Rooftop Tower", $"{{{GetDescription(nameof(ObservingCastleRooftopLowerTowers))}}} | X1+J2" },
+            { "Observing - Gear - Tower on Telescope Platform", "B2 & X1/J1/GP" },
+            { "Observing - Chest on Wall Tower Behind Castle", "B1/J1" },
+            { "The Green Place - Gear - On Bookcase on Ground Floor", $"GP/J1 | X1+B1 | X2+{{{GetDescription(nameof(ObservingRooftopArea))}}}" },
+            { "Rooftops - Bunny - On Entrance", "B1/GP" },
+        };
+
+        #endregion
+
+        #region Tosla HQ
+
+        [Description("Anticipation - Starting Area")]
+        public static Dictionary<string, string> AnticipationStartingArea = new()
+        {
+            { "14_09_00140", "Anticipation - Checkpoint" }
+        };
+
+        [Description("Anticipation - Bunny Pillar")]
+        public static Dictionary<string, string> AnticipationBunnyPillar = new()
+        {
+            { "14_03_00046", "Anticipation - Coin Bag on Bunny Pillar #1" },
+            { "14_03_00047", "Anticipation - Coin Bag on Bunny Pillar #2" },
+            { "14_02_00000", "Anticipation - Bunny - On Pillar" },
+            { "14_03_00049", "Anticipation - Coin Bag on Bunny Pillar #3" },
+            { "14_03_00050", "Anticipation - Coin Bag on Bunny Pillar #4" },
+        };
+
+        [Description("Anticipation - Moon Cutscene Trigger")]
+        public static Dictionary<string, string> AnticipationMoonCutsceneTrigger = new()
+        {
+            { string.Empty, nameof(AnticipationMoonCutsceneTrigger) + " - !PLACEHOLDER!" }
+        };
+
+        [Description("Tosla HQ - Starting Area")]
+        public static Dictionary<string, string> ToslaHQStartingArea = new()
+        {
+            { "14_03_00032", "Tosla HQ - Coin on Ramp Near Entrance #1" },
+            { "14_03_00031", "Tosla HQ - Coin on Ramp Near Entrance #2" },
+            { "14_03_00030", "Tosla HQ - Coin on Ramp Near Entrance #3" },
+            { "14_03_00029", "Tosla HQ - Coin on Ramp Near Entrance #4" },
+            { "14_03_00028", "Tosla HQ - Coin on Ramp Near Entrance #5" },
+            { "14_21_00000", "Tosla HQ - Cheese Under Ramp Near Entrance" },
+            { "14_03_00013", "Tosla HQ - Coin Bag Under Catwalk in Room Left of Entrance" },
+            { "14_03_00014", "Tosla HQ - Coin Under Catwalk in Room Left of Entrance #1" },
+            { "14_03_00015", "Tosla HQ - Coin Under Catwalk in Room Left of Entrance #2" },
+            { "14_03_00016", "Tosla HQ - Coin Under Catwalk in Room Left of Entrance #3" },
+            { "14_03_00017", "Tosla HQ - Coin Under Catwalk in Room Left of Entrance #4" },
+            { "14_03_00018", "Tosla HQ - Coin Under Catwalk in Room Left of Entrance #5" },
+            { "14_03_00019", "Tosla HQ - Coin Under Catwalk in Room Left of Entrance #6" },
+            { "14_03_00020", "Tosla HQ - Coin Under Catwalk in Room Left of Entrance #7" },
+            { "14_03_00021", "Tosla HQ - Coin Under Catwalk in Room Left of Entrance #8" },
+            { "14_03_00022", "Tosla HQ - Coin Under Catwalk in Room Left of Entrance #9" },
+            { "14_03_00023", "Tosla HQ - Coin Under Catwalk in Room Left of Entrance #10" },
+            { "14_03_00024", "Tosla HQ - Coin Under Catwalk in Room Left of Entrance #11" },
+            { "14_03_00025", "Tosla HQ - Coin Under Catwalk in Room Left of Entrance #12" },
+            { "14_03_00012", "Tosla HQ - Coin Under Catwalk in Room Right of Entrance #1" },
+            { "14_03_00011", "Tosla HQ - Coin Under Catwalk in Room Right of Entrance #2" },
+            { "14_03_00010", "Tosla HQ - Coin Under Catwalk in Room Right of Entrance #3" },
+            { "14_03_00009", "Tosla HQ - Coin Under Catwalk in Room Right of Entrance #4" },
+            { "14_03_00008", "Tosla HQ - Coin Under Catwalk in Room Right of Entrance #5" },
+            { "14_03_00007", "Tosla HQ - Coin Under Catwalk in Room Right of Entrance #6" },
+            { "14_03_00005", "Tosla HQ - Coin Under Catwalk in Room Right of Entrance #7" },
+            { "14_03_00004", "Tosla HQ - Coin Under Catwalk in Room Right of Entrance #8" },
+            { "14_03_00003", "Tosla HQ - Coin Under Catwalk in Room Right of Entrance #9" },
+            { "14_03_00002", "Tosla HQ - Coin Under Catwalk in Room Right of Entrance #10" },
+            { "14_03_00001", "Tosla HQ - Coin Under Catwalk in Room Right of Entrance #11" },
+            { "14_03_00000", "Tosla HQ - Coin Under Catwalk in Room Right of Entrance #12" },
+            { "14_03_00006", "Tosla HQ - Coin Bag Under Catwalk in Room Right of Entrance" },
+        };
+
+        [Description("Tosla HQ - Back Catwalk Above Starting Area")]
+        public static Dictionary<string, string> ToslaHQBackCatwalkAboveStartingArea = new()
+        {
+            { "14_03_00094", "Tosla HQ - Coin on Back Catwalk in Entrance Room #1" },
+            { "14_03_00092", "Tosla HQ - Coin on Back Catwalk in Entrance Room #2" },
+            { "14_03_00090", "Tosla HQ - Coin on Back Catwalk in Entrance Room #3" },
+            { "14_03_00088", "Tosla HQ - Coin on Back Catwalk in Entrance Room #4" },
+            { "14_03_00086", "Tosla HQ - Coin on Back Catwalk in Entrance Room #5" },
+            { "14_03_00084", "Tosla HQ - Coin on Back Catwalk in Entrance Room #6" },
+            { "14_03_00082", "Tosla HQ - Coin on Back Catwalk in Entrance Room #7" },
+            { "14_03_00080", "Tosla HQ - Coin on Back Catwalk in Entrance Room #8" },
+            { "14_03_00078", "Tosla HQ - Coin on Back Catwalk in Entrance Room #9" },
+            { "14_03_00076", "Tosla HQ - Coin on Back Catwalk in Entrance Room #10" },
+            { "14_03_00074", "Tosla HQ - Coin on Back Catwalk in Entrance Room #11" },
+        };
+
+        [Description("Tosla HQ - Front Catwalks Above Starting Area")]
+        public static Dictionary<string, string> ToslaHQFrontCatwalksAboveStartingArea = new()
+        {
+            { "14_03_00120", "Tosla HQ - Coin on Center Catwalk in Entrance Room #1" },
+            { "14_03_00119", "Tosla HQ - Coin on Center Catwalk in Entrance Room #2" },
+            { "14_03_00118", "Tosla HQ - Coin on Center Catwalk in Entrance Room #3" },
+            { "14_03_00117", "Tosla HQ - Coin on Center Catwalk in Entrance Room #4" },
+            { "14_03_00116", "Tosla HQ - Coin on Center Catwalk in Entrance Room #5" },
+            { "14_03_00115", "Tosla HQ - Coin Bag on Center Catwalk in Entrance Room" },
+            { "14_03_00114", "Tosla HQ - Coin on Center Catwalk in Entrance Room #6" },
+            { "14_03_00113", "Tosla HQ - Coin on Center Catwalk in Entrance Room #7" },
+            { "14_03_00112", "Tosla HQ - Coin on Center Catwalk in Entrance Room #8" },
+            { "14_03_00111", "Tosla HQ - Coin on Center Catwalk in Entrance Room #9" },
+            { "14_03_00110", "Tosla HQ - Coin on Center Catwalk in Entrance Room #10" },
+            { "14_03_00095", "Tosla HQ - Coin on Front Catwalk in Entrance Room #1" },
+            { "14_03_00093", "Tosla HQ - Coin on Front Catwalk in Entrance Room #2" },
+            { "14_03_00091", "Tosla HQ - Coin on Front Catwalk in Entrance Room #3" },
+            { "14_03_00089", "Tosla HQ - Coin on Front Catwalk in Entrance Room #4" },
+            { "14_03_00087", "Tosla HQ - Coin on Front Catwalk in Entrance Room #5" },
+            { "14_01_00000", "Tosla HQ - Gear - Catwalk in Entrance Room" },
+            { "14_03_00083", "Tosla HQ - Coin on Front Catwalk in Entrance Room #6" },
+            { "14_03_00081", "Tosla HQ - Coin on Front Catwalk in Entrance Room #7" },
+            { "14_03_00079", "Tosla HQ - Coin on Front Catwalk in Entrance Room #8" },
+            { "14_03_00077", "Tosla HQ - Coin on Front Catwalk in Entrance Room #9" },
+            { "14_03_00075", "Tosla HQ - Coin on Front Catwalk in Entrance Room #10" },
+        };
+
+        [Description("Tosla HQ - Lower Catwalks in Room Left of Entrance")]
+        public static Dictionary<string, string> ToslaHQLowerCatwalksInRoomLeftOfEntrance = new()
+        {
+            { "14_03_00045", "Tosla HQ - Coin on Lower Spiky Catwalk in Room Left of Entrance #1" },
+            { "14_03_00044", "Tosla HQ - Coin on Lower Spiky Catwalk in Room Left of Entrance #2" },
+            { "14_03_00043", "Tosla HQ - Coin on Lower Spiky Catwalk in Room Left of Entrance #3" },
+            { "14_03_00042", "Tosla HQ - Coin on Lower Spiky Catwalk in Room Left of Entrance #4" },
+            { "14_03_00041", "Tosla HQ - Coin on Lower Spiky Catwalk in Room Left of Entrance #5" },
+            { "14_03_00040", "Tosla HQ - Coin on Lower Spiky Catwalk in Room Left of Entrance #6" },
+            { "14_03_00039", "Tosla HQ - Coin on Lower Spiky Catwalk in Room Left of Entrance #7" },
+            { "14_03_00038", "Tosla HQ - Coin on Lower Spiky Catwalk in Room Left of Entrance #8" },
+            { "14_03_00037", "Tosla HQ - Coin on Lower Spiky Catwalk in Room Left of Entrance #9" },
+            { "14_03_00036", "Tosla HQ - Coin on Lower Spiky Catwalk in Room Left of Entrance #10" },
+            { "14_03_00035", "Tosla HQ - Coin on Lower Spiky Catwalk in Room Left of Entrance #11" },
+            { "14_03_00034", "Tosla HQ - Coin on Lower Spiky Catwalk in Room Left of Entrance #12" },
+            { "14_03_00033", "Tosla HQ - Coin Bag on Lower Spiky Catwalk in Room Left of Entrance" },
+        };
+
+        [Description("Tosla HQ - Upper Catwalks in Room Left of Entrance")]
+        public static Dictionary<string, string> ToslaHQUpperCatwalksInRoomLeftOfEntrance = new()
+        {
+            { "14_03_00096", "Tosla HQ - Coin on Upper Spiky Catwalk in Room Left of Entrance #1" },
+            { "14_03_00097", "Tosla HQ - Coin on Upper Spiky Catwalk in Room Left of Entrance #2" },
+            { "14_03_00098", "Tosla HQ - Coin on Upper Spiky Catwalk in Room Left of Entrance #3" },
+            { "14_03_00099", "Tosla HQ - Coin on Upper Spiky Catwalk in Room Left of Entrance #4" },
+            { "14_03_00100", "Tosla HQ - Coin on Upper Spiky Catwalk in Room Left of Entrance #5" },
+            { "14_01_00001", "Tosla HQ - Gear - On Spiky Catwalk in Room Left of Entrance" },
+            { "14_03_00102", "Tosla HQ - Coin on Upper Spiky Catwalk in Room Left of Entrance #6" },
+            { "14_03_00103", "Tosla HQ - Coin on Upper Spiky Catwalk in Room Left of Entrance #7" },
+            { "14_03_00104", "Tosla HQ - Coin on Upper Spiky Catwalk in Room Left of Entrance #8" },
+            { "14_03_00105", "Tosla HQ - Coin on Upper Spiky Catwalk in Room Left of Entrance #9" },
+            { "14_03_00106", "Tosla HQ - Coin on Upper Spiky Catwalk in Room Left of Entrance #10" },
+        };
+
+        [Description("Tosla HQ - High Ground in Room Right of Entrance")]
+        public static Dictionary<string, string> ToslaHQHighGroundInRoomRightOfEntrance = new()
+        {
+            { "14_03_00060", "Tosla HQ - Coin on Ledge in Room Right of Entrance #1" },
+            { "14_03_00061", "Tosla HQ - Coin on Ledge in Room Right of Entrance #2" },
+            { "14_03_00062", "Tosla HQ - Coin on Ledge in Room Right of Entrance #3" },
+            { "14_03_00063", "Tosla HQ - Coin on Ledge in Room Right of Entrance #4" },
+            { "14_03_00064", "Tosla HQ - Coin on Ledge in Room Right of Entrance #5" },
+            { "14_03_00065", "Tosla HQ - Coin on Ledge in Room Right of Entrance #6" },
+            { "14_01_00002", "Tosla HQ - Gear - Ledge in Room Right of Entrance" },
+            { "14_03_00067", "Tosla HQ - Coin on Ledge in Room Right of Entrance #7" },
+            { "14_03_00068", "Tosla HQ - Coin on Ledge in Room Right of Entrance #8" },
+            { "14_03_00069", "Tosla HQ - Coin on Ledge in Room Right of Entrance #9" },
+            { "14_03_00070", "Tosla HQ - Coin on Ledge in Room Right of Entrance #10" },
+            { "14_03_00071", "Tosla HQ - Coin on Ledge in Room Right of Entrance #11" },
+            { "14_03_00072", "Tosla HQ - Coin on Ledge in Room Right of Entrance #12" },
+        };
+
+        #endregion
+
+        #region The Moon
+
+        [Description("Moon - Starting Area")]
+        public static Dictionary<string, string> MoonStartingArea = new()
+        {
+            { "15_09_01405", "Moon - Checkpoint Near Start" },
+            { "15_03_00028", "Moon - Coin in Crater Right of Start #1" },
+            { "15_03_00025", "Moon - Coin in Crater Right of Start #2" },
+            { "15_03_00026", "Moon - Coin in Crater Right of Start #3" },
+            { "15_03_00027", "Moon - Coin in Crater Right of Start #4" },
+            { "15_03_00022", "Moon - Coin in Crater Right of Start #5" },
+            { "15_03_00023", "Moon - Coin Bag in Crater Right of Start" },
+            { "15_03_00024", "Moon - Coin in Crater Right of Start #6" },
+            { "15_03_00019", "Moon - Coin in Crater Right of Start #7" },
+            { "15_03_00020", "Moon - Coin in Crater Right of Start #8" },
+            { "15_03_00021", "Moon - Coin in Crater Right of Start #9" },
+            { "15_03_00018", "Moon - Coin in Crater Right of Start #10" },
+            { "15_03_00002", "Moon - Coin in Crater in Front of Start #1" },
+            { "15_03_00003", "Moon - Coin in Crater in Front of Start #2" },
+            { "15_03_00004", "Moon - Coin in Crater in Front of Start #3" },
+            { "15_03_00005", "Moon - Coin in Crater in Front of Start #4" },
+            { "15_03_00006", "Moon - Coin in Crater in Front of Start #5" },
+            { "15_03_00007", "Moon - Coin in Crater in Front of Start #6" },
+            { "15_03_00008", "Moon - Coin in Crater in Front of Start #7" },
+            { "15_03_00009", "Moon - Coin Bag in Crater in Front of Start" },
+            { "15_03_00016", "Moon - Coin in Crater in Front of Start #8" },
+            { "15_03_00015", "Moon - Coin in Crater in Front of Start #9" },
+            { "15_03_00014", "Moon - Coin in Crater in Front of Start #10" },
+            { "15_03_00013", "Moon - Coin in Crater in Front of Start #11" },
+            { "15_03_00012", "Moon - Coin in Crater in Front of Start #12" },
+            { "15_03_00011", "Moon - Coin in Crater in Front of Start #13" },
+            { "15_03_00010", "Moon - Coin in Crater in Front of Start #14" },
+            { "15_03_00000", "Moon - Coin in Crater in Front of Start #15" },
+            { "15_03_00001", "Moon - Coin in Crater in Front of Start #16" },
+            { "15_21_00004", "Moon - Cheese in Crater in Front of Start" },
         };
 
         #endregion
@@ -8476,6 +9126,46 @@ namespace YellowTaxiAP
 
             // Ruined Observatory Areas
             new(GetDescription(nameof(ObservingStartingArea)), ObservingStartingArea),
+            new(GetDescription(nameof(ObservingEntranceArchway)), ObservingEntranceArchway),
+            new(GetDescription(nameof(ObservingLowWalls)), ObservingLowWalls),
+            new(GetDescription(nameof(ObservingWallSectionNearCliff)), ObservingWallSectionNearCliff),
+            new(GetDescription(nameof(ObservingInsideTheWalls)), ObservingInsideTheWalls),
+            new(GetDescription(nameof(ObservingCliffOutcrop)), ObservingCliffOutcrop),
+            new(GetDescription(nameof(ObservingFlatTowersAboveCliffArea)), ObservingFlatTowersAboveCliffArea),
+            new(GetDescription(nameof(ObservingTowerHat)), ObservingTowerHat),
+            new(GetDescription(nameof(ObservingGreenPlaceExitPlatform)), ObservingGreenPlaceExitPlatform),
+            new(GetDescription(nameof(ObservingBrokenBridge)), ObservingBrokenBridge),
+            new(GetDescription(nameof(ObservingTelescopePlatform)), ObservingTelescopePlatform),
+            new(GetDescription(nameof(ObservingRooftopArea)), ObservingRooftopArea),
+            new(GetDescription(nameof(ObservingCastleRooftopLowerTowers)), ObservingCastleRooftopLowerTowers),
+            new(GetDescription(nameof(ObservingCastleRooftopUpperTowers)), ObservingCastleRooftopUpperTowers),
+            new(GetDescription(nameof(TheGreenPlaceLowerFloors)), TheGreenPlaceLowerFloors),
+            new(GetDescription(nameof(TheGreenPlaceGroundFloorLeftBookcase)), TheGreenPlaceGroundFloorLeftBookcase),
+            new(GetDescription(nameof(TheGreenPlaceGroundFloorRightBookcases)), TheGreenPlaceGroundFloorRightBookcases),
+            new(GetDescription(nameof(TheGreenPlaceSecretLibrary)), TheGreenPlaceSecretLibrary),
+            new(GetDescription(nameof(TheGreenPlaceSecretLibraryFirstBookcase)), TheGreenPlaceSecretLibraryFirstBookcase),
+            new(GetDescription(nameof(TheGreenPlaceSecretLibraryHighGround)), TheGreenPlaceSecretLibraryHighGround),
+            new(GetDescription(nameof(TheGreenPlaceMiddleFloors)), TheGreenPlaceMiddleFloors),
+            new(GetDescription(nameof(TheGreenPlaceMiddleFloorsHighGround)), TheGreenPlaceMiddleFloorsHighGround),
+            new(GetDescription(nameof(TheGreenPlaceUpperFloors)), TheGreenPlaceUpperFloors),
+            new(GetDescription(nameof(TheGreenPlaceUpperFloorsHighGround)), TheGreenPlaceUpperFloorsHighGround),
+            new(GetDescription(nameof(RooftopsStartingArea)), RooftopsStartingArea),
+            new(GetDescription(nameof(RooftopsRoofInFrontOfStart)), RooftopsRoofInFrontOfStart),
+            new(GetDescription(nameof(RooftopsFinalCollapsingBridgeArea)), RooftopsFinalCollapsingBridgeArea),
+
+            // Tosla HQ Areas
+            new(GetDescription(nameof(AnticipationStartingArea)), AnticipationStartingArea),
+            new(GetDescription(nameof(AnticipationBunnyPillar)), AnticipationBunnyPillar),
+            new(GetDescription(nameof(AnticipationMoonCutsceneTrigger)), AnticipationMoonCutsceneTrigger),
+            new(GetDescription(nameof(ToslaHQStartingArea)), ToslaHQStartingArea),
+            new(GetDescription(nameof(ToslaHQBackCatwalkAboveStartingArea)), ToslaHQBackCatwalkAboveStartingArea),
+            new(GetDescription(nameof(ToslaHQFrontCatwalksAboveStartingArea)), ToslaHQFrontCatwalksAboveStartingArea),
+            new(GetDescription(nameof(ToslaHQLowerCatwalksInRoomLeftOfEntrance)), ToslaHQLowerCatwalksInRoomLeftOfEntrance),
+            new(GetDescription(nameof(ToslaHQUpperCatwalksInRoomLeftOfEntrance)), ToslaHQUpperCatwalksInRoomLeftOfEntrance),
+            new(GetDescription(nameof(ToslaHQHighGroundInRoomRightOfEntrance)), ToslaHQHighGroundInRoomRightOfEntrance),
+
+            // The Moon Areas
+            new(GetDescription(nameof(MoonStartingArea)), MoonStartingArea),
 
             // Rocket Areas
             new(GetDescription(nameof(RocketStartingArea)), RocketStartingArea),
@@ -8928,6 +9618,52 @@ namespace YellowTaxiAP
                 nameof(Data.LevelId.L13_StarmanCastle),
                 [
                     ObservingStartingArea,
+                    ObservingEntranceArchway,
+                    ObservingLowWalls,
+                    ObservingWallSectionNearCliff,
+                    ObservingInsideTheWalls,
+                    ObservingCliffOutcrop,
+                    ObservingFlatTowersAboveCliffArea,
+                    ObservingTowerHat,
+                    ObservingGreenPlaceExitPlatform,
+                    ObservingBrokenBridge,
+                    ObservingTelescopePlatform,
+                    ObservingRooftopArea,
+                    ObservingCastleRooftopLowerTowers,
+                    ObservingCastleRooftopUpperTowers,
+                    TheGreenPlaceLowerFloors,
+                    TheGreenPlaceGroundFloorLeftBookcase,
+                    TheGreenPlaceGroundFloorRightBookcases,
+                    TheGreenPlaceSecretLibrary,
+                    TheGreenPlaceSecretLibraryFirstBookcase,
+                    TheGreenPlaceSecretLibraryHighGround,
+                    TheGreenPlaceMiddleFloors,
+                    TheGreenPlaceMiddleFloorsHighGround,
+                    TheGreenPlaceUpperFloors,
+                    TheGreenPlaceUpperFloorsHighGround,
+                    RooftopsStartingArea,
+                    RooftopsRoofInFrontOfStart,
+                    RooftopsFinalCollapsingBridgeArea,
+                ]
+            },
+            {
+                nameof(Data.LevelId.L14_ToslaHQ),
+                [
+                    AnticipationStartingArea,
+                    AnticipationBunnyPillar,
+                    AnticipationMoonCutsceneTrigger,
+                    ToslaHQStartingArea,
+                    ToslaHQBackCatwalkAboveStartingArea,
+                    ToslaHQFrontCatwalksAboveStartingArea,
+                    ToslaHQLowerCatwalksInRoomLeftOfEntrance,
+                    ToslaHQUpperCatwalksInRoomLeftOfEntrance,
+                    ToslaHQHighGroundInRoomRightOfEntrance,
+                ]
+            },
+            {
+                nameof(Data.LevelId.L15_Moon),
+                [
+                    MoonStartingArea,
                 ]
             },
             {
@@ -9103,12 +9839,12 @@ namespace YellowTaxiAP
                     new RegionConnection(GrannysIslandMoat),
                     new RegionConnection("Granny's Island - Beach Pipe", GrannysIslandPipeArea, ConnectionType.Subwarp),
                     new RegionConnection(GrannysIslandBrokenPierShallow, "X1+B1 | J1 | GP"),
-                    new RegionConnection(GrannysIslandBrokenPierDeep, "X1+B2 | X1/B1 & J1 | GP | J2"),
+                    new RegionConnection(GrannysIslandBrokenPierDeep, "X1+B2 | X1/B1 & J1 | GP | X-1+J2"),
                     new RegionConnection(GrannysIslandExpert1HighGround, "X1/J1/B1/GP"),
                     new RegionConnection(GrannysIslandExpert2HighGround, "X2/J1/B1/GP"),
                     new RegionConnection(GrannysIslandHighGround, "J1/B1/GP"),
                     new RegionConnection(GrannysIslandRocketTopCoins, "X1+Rocket+J1 & X3/GP"),
-                    new RegionConnection(GrannysIslandRocketTopGear, "Rocket+B2 | Rocket+B1 & X1/GP | X3+B2+J1 | X3+B1+GP | X2+Rocket+GP+J1"),
+                    new RegionConnection(GrannysIslandRocketTopGear, "X-1+Rocket+B2 | Rocket+B1 & X1/GP | X3+B2+J1 | X3+B1+GP | X2+Rocket+GP+J1"),
                     new RegionConnection(GrannysIslandConstructionArch, "B1 | GP+J1"),
                     new RegionConnection(GrannysIslandOceanPillar, "B1 | X2/GP & OS | X2+J1 & X3/GP | X2+GP"),
                     new RegionConnection(GrannysIslandTowardsSewerIsland1, "B1 | GP+J1+OS | X1+GP | X2+J1"),
@@ -11073,6 +11809,255 @@ namespace YellowTaxiAP
             {
                 GetDescription(nameof(ObservingStartingArea)),
                 [
+                    new RegionConnection(ObservingEntranceArchway, "GP/B1/J1"),
+                    new RegionConnection(ObservingLowWalls, "GP/B1/J1"),
+                ]
+            },
+            {
+                GetDescription(nameof(ObservingEntranceArchway)),
+                [
+                    // No connections
+                ]
+            },
+            {
+                GetDescription(nameof(ObservingLowWalls)),
+                [
+                    new RegionConnection(ObservingStartingArea, "SAR"),
+                    new RegionConnection(ObservingInsideTheWalls),
+                ]
+            },
+            {
+                GetDescription(nameof(ObservingWallSectionNearCliff)),
+                [
+                    new RegionConnection(ObservingInsideTheWalls),
+                    new RegionConnection(ObservingStartingArea),
+                ]
+            },
+            {
+                GetDescription(nameof(ObservingInsideTheWalls)),
+                [
+                    new RegionConnection(ObservingLowWalls, "GP/J1"),
+                    new RegionConnection(ObservingCliffOutcrop, "GP/B1/J1"),
+                    new RegionConnection("Observing - Castle Entrance", TheGreenPlaceLowerFloors, ConnectionType.Subwarp),
+                ]
+            },
+            {
+                GetDescription(nameof(ObservingCliffOutcrop)),
+                [
+                    new RegionConnection(ObservingFlatTowersAboveCliffArea, "J1"),
+                    new RegionConnection(ObservingTowerHat, "X2"),
+                    new RegionConnection(ObservingWallSectionNearCliff),
+                ]
+            },
+            {
+                GetDescription(nameof(ObservingFlatTowersAboveCliffArea)),
+                [
+                    new RegionConnection(ObservingTowerHat)
+                ]
+            },
+            {
+                GetDescription(nameof(ObservingGreenPlaceExitPlatform)),
+                [
+                    new RegionConnection("Observing - Castle Exit", TheGreenPlaceUpperFloors, ConnectionType.Subwarp),
+                    new RegionConnection(ObservingRooftopArea, "GP/J1"),
+                    new RegionConnection(ObservingBrokenBridge, "GP | J1 & X1/B1"),
+                    new RegionConnection(ObservingFlatTowersAboveCliffArea, "GP"),
+                    new RegionConnection(ObservingCliffOutcrop),
+                ]
+            },
+            {
+                GetDescription(nameof(ObservingBrokenBridge)),
+                [
+                    new RegionConnection(ObservingTelescopePlatform, "GP | J1 & X1/B1")
+                ]
+            },
+            {
+                GetDescription(nameof(ObservingTelescopePlatform)),
+                [
+                    // No connections
+                ]
+            },
+            {
+                GetDescription(nameof(ObservingRooftopArea)),
+                [
+                    new RegionConnection("Observing - Rooftop Door", RooftopsStartingArea, ConnectionType.Subwarp, "GP/J1/B1"),
+                    new RegionConnection(ObservingCastleRooftopLowerTowers, "B1 | X1+J2+GP"),
+                    new RegionConnection(ObservingFlatTowersAboveCliffArea),
+                    new RegionConnection(ObservingGreenPlaceExitPlatform),
+                    new RegionConnection(ObservingStartingArea),
+                ]
+            },
+            {
+                GetDescription(nameof(ObservingCastleRooftopLowerTowers)),
+                [
+                    new RegionConnection(ObservingCastleRooftopUpperTowers, "B1"),
+                ]
+            },
+            {
+                GetDescription(nameof(ObservingCastleRooftopUpperTowers)),
+                [
+                    new RegionConnection(ObservingBrokenBridge, "B1"),
+                    new RegionConnection(ObservingTelescopePlatform, "X1+X-2+B2 | X2+B1"),
+                ]
+            },
+            {
+                GetDescription(nameof(TheGreenPlaceLowerFloors)),
+                [
+                    new RegionConnection("The Green Place - Entrance Door", ObservingInsideTheWalls, ConnectionType.Subwarp),
+                    new RegionConnection(TheGreenPlaceSecretLibrary, "MoskHat"),
+                    new RegionConnection(TheGreenPlaceMiddleFloors, "GP/J1"),
+                    new RegionConnection(TheGreenPlaceGroundFloorLeftBookcase, "GP/J1 | X2+B2"),
+                    new RegionConnection(TheGreenPlaceGroundFloorRightBookcases, "GP | X1+J1 | X-1+J2 | X1+X-2+B2 | X2+B1"),
+                ]
+            },
+            {
+                GetDescription(nameof(TheGreenPlaceGroundFloorLeftBookcase)),
+                [
+                    // No connections
+                ]
+            },
+            {
+                GetDescription(nameof(TheGreenPlaceGroundFloorRightBookcases)),
+                [
+                    // No connections
+                ]
+            },
+            {
+                GetDescription(nameof(TheGreenPlaceSecretLibrary)),
+                [
+                    new RegionConnection(TheGreenPlaceSecretLibraryFirstBookcase, "X1/J1 & GP | X-2+J2 | X2+J1"),
+                ]
+            },
+            {
+                GetDescription(nameof(TheGreenPlaceSecretLibraryFirstBookcase)),
+                [
+                    new RegionConnection(TheGreenPlaceSecretLibraryHighGround, "X2/J1"),
+                ]
+            },
+            {
+                GetDescription(nameof(TheGreenPlaceSecretLibraryHighGround)),
+                [
+                    // No connections
+                ]
+            },
+            {
+                GetDescription(nameof(TheGreenPlaceMiddleFloors)),
+                [
+                    new RegionConnection(TheGreenPlaceLowerFloors, "GP/B1/J1"),
+                    new RegionConnection(TheGreenPlaceMiddleFloorsHighGround, "GP/J1"),
+                ]
+            },
+            {
+                GetDescription(nameof(TheGreenPlaceMiddleFloorsHighGround)),
+                [
+                    // No connections
+                ]
+            },
+            {
+                GetDescription(nameof(TheGreenPlaceUpperFloors)),
+                [
+                    new RegionConnection(TheGreenPlaceMiddleFloors),
+                    new RegionConnection(TheGreenPlaceUpperFloorsHighGround, "GP/B1/J1"),
+                    new RegionConnection("The Green Place - Exit Door", ObservingGreenPlaceExitPlatform, ConnectionType.Subwarp),
+                ]
+            },
+            {
+                GetDescription(nameof(TheGreenPlaceUpperFloorsHighGround)),
+                [
+                    new RegionConnection(TheGreenPlaceMiddleFloorsHighGround, "X2+B1"),
+                ]
+            },
+            {
+                GetDescription(nameof(RooftopsStartingArea)),
+                [
+                    new RegionConnection("Rooftops - Exit", ObservingRooftopArea, ConnectionType.Subwarp, "SAR"),
+                    new RegionConnection(RooftopsRoofInFrontOfStart, "GP/B1 | X1+J1"),
+                    new RegionConnection(RooftopsFinalCollapsingBridgeArea, "B1"),
+                ]
+            },
+            {
+                GetDescription(nameof(RooftopsRoofInFrontOfStart)),
+                [
+
+                ]
+            },
+            {
+                GetDescription(nameof(RooftopsFinalCollapsingBridgeArea)),
+                [
+                    // No connections
+                ]
+            },
+
+            #endregion
+
+            #region Tosla HQ Connections
+
+            {
+                GetDescription(nameof(AnticipationStartingArea)),
+                [
+                    new RegionConnection(AnticipationBunnyPillar, "B1+J1"),
+                    new RegionConnection(AnticipationMoonCutsceneTrigger, "X2+B1+J1"),
+                    new RegionConnection("Anticipation - Tosla HQ Front Door", ToslaHQStartingArea, ConnectionType.Subwarp, "Absurd")
+                ]
+            },
+            {
+                GetDescription(nameof(AnticipationBunnyPillar)),
+                [
+                    // No connections
+                ]
+            },
+            {
+                GetDescription(nameof(AnticipationMoonCutsceneTrigger)),
+                [
+                    new RegionConnection("Anticipation - Rocket Cutscene", "{PORTAL}The Moon", ConnectionType.Warp, "RocketCutscene"),
+                ]
+            },
+            {
+                GetDescription(nameof(ToslaHQStartingArea)),
+                [
+                    new RegionConnection(ToslaHQBackCatwalkAboveStartingArea, "X-2+B2 | X1+B1 & X2/J1"),
+                    new RegionConnection(ToslaHQLowerCatwalksInRoomLeftOfEntrance, "J1+Spike | X2+GP+Spike"),
+                    new RegionConnection(ToslaHQHighGroundInRoomRightOfEntrance, "X2/J1 & Spike+GP | X-1+J2 | X1+J1"),
+                ]
+            },
+            {
+                GetDescription(nameof(ToslaHQBackCatwalkAboveStartingArea)),
+                [
+                    new RegionConnection(ToslaHQFrontCatwalksAboveStartingArea, "X-1+J2 | X1 & J1/B2"),
+                ]
+            },
+            {
+                GetDescription(nameof(ToslaHQFrontCatwalksAboveStartingArea)),
+                [
+                    // No connections
+                ]
+            },
+            {
+                GetDescription(nameof(ToslaHQLowerCatwalksInRoomLeftOfEntrance)),
+                [
+                    new RegionConnection(ToslaHQUpperCatwalksInRoomLeftOfEntrance, "J1+Spike")
+                ]
+            },
+            {
+                GetDescription(nameof(ToslaHQUpperCatwalksInRoomLeftOfEntrance)),
+                [
+                    // No connections
+                ]
+            },
+            {
+                GetDescription(nameof(ToslaHQHighGroundInRoomRightOfEntrance)),
+                [
+                    // No connections
+                ]
+            },
+
+            #endregion
+
+            #region The Moon Connections
+
+            {
+                GetDescription(nameof(MoonStartingArea)),
+                [
 
                 ]
             },
@@ -11657,6 +12642,9 @@ namespace YellowTaxiAP
                             break;
                         case "cheese":
                             convertedType = "Cheese";
+                            break;
+                        case "checkpoint":
+                            convertedType = "Checkpoint";
                             break;
                     }
                     MultiCopyIDsTypes.Add(new Tuple<string, string>(id, convertedType));

@@ -1,17 +1,17 @@
-using BepInEx;
-using BepInEx.Logging;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using BepInEx;
+using BepInEx.Logging;
 using Steamworks;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using YellowTaxiAP.Archipelago;
 using YellowTaxiAP.Behaviours;
-using YellowTaxiAP.Managers;
 using YellowTaxiAP.Helpers;
+using YellowTaxiAP.Managers;
 
 namespace YellowTaxiAP;
 
@@ -498,7 +498,7 @@ public class Plugin : BaseUnityPlugin
                                 : string.Empty;
                         ids += $"{{ \"{DebugLocationHelper.MultiCopyIDsTypes[i].Item1}\", \"{areaName} - {DebugLocationHelper.MultiCopyIDsTypes[i].Item2}{countDisplay}\" }},\n";
                     }
-                    GUIUtility.systemCopyBuffer = ids.TrimEnd('\n');
+                    GUIUtility.systemCopyBuffer = (new System.Globalization.CultureInfo("en-US", false).TextInfo).ToTitleCase(ids.TrimEnd('\n'));
                 }
 
                 if (Input.GetKeyDown(KeyCode.H))
