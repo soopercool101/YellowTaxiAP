@@ -2153,6 +2153,31 @@ namespace YellowTaxiAP.Managers
                         self.dialogues[self.dialogues.Length - 1] = $"But with the power of dreams I can give you {GetItemText(12_10_00012)}!";
                         QueuedItem = 12_10_00012;
                         break;
+                    case "DIALOGUE_STARMAN_CASTLE_MORIO_ENTRANCE":
+                        if (!Plugin.SlotData.ShuffleGoldenPropeller)
+                        {
+                            APSaveController.MiscSave.HasGoldenPropeller = true;
+                        }
+                        else
+                        {
+                            if (!APCollectableManager.GoldenPropellerActive)
+                            {
+                                self.dialogues[self.dialogues.Length - 1] = $"You'll want to find the blueprints for the {SetTextColor("Golden Propeller", DialogueColors.RedYellow)}!";
+                            }
+
+                            var propellerLocation = 13_00_00000 + (long)Identifiers.NotableLocations.HubGoldenPropeller;
+                            if (!Plugin.ArchipelagoClient.LocationUncleared(propellerLocation))
+                                break;
+
+                            QueuedItem = propellerLocation;
+                            var propellerDialogues = self.dialogues.ToList();
+                            propellerDialogues.Add($"While I was looking for it, I found {GetItemText(propellerLocation)}!");
+                            self.dialogues = propellerDialogues.ToArray();
+                            var propellerTextSoundNames = self.textSoundNames.ToList();
+                            propellerTextSoundNames.Add(propellerTextSoundNames.First());
+                            self.textSoundNames = propellerTextSoundNames.ToArray();
+                        }
+                        break;
                     case "DIALOGUE_HAT_SELLER_JUST_TALK_1":
                         if (!Plugin.ArchipelagoClient.LocationUncleared((long)Identifiers.NotableLocations.HatWorldMembership))
                             break;

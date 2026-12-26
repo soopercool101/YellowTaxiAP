@@ -5690,7 +5690,7 @@ namespace YellowTaxiAP
         {
             { "9_01_00016", "Maurizio's City - Gear - Fare from Umarell on Lowest Level"  },
             { "9_21_00006", "Maurizio's City - Cheese Under Cliff Near Vladeroni on Lowest Level" },
-            { "9_09_00058", "Maurizio's City - Checkpoint - Plaza on Lowest Level" },
+            { "9_09_00058", "Maurizio's City - Checkpoint in Plaza on Lowest Level" },
             { "9_03_00016", "Maurizio's City - Coin on Main Road on Lowest Level #1" },
             { "9_03_00015", "Maurizio's City - Coin on Main Road on Lowest Level #2" },
             { "9_03_00014", "Maurizio's City - Coin on Main Road on Lowest Level #3" },
@@ -7274,6 +7274,29 @@ namespace YellowTaxiAP
             { "13_03_00093", "Observing - Coin Bag on Higher Pillar Outside Walls" },
             { "13_03_00092", "Observing - Coin on Higher Pillar Outside Walls #3" },
             { "13_03_00095", "Observing - Coin on Higher Pillar Outside Walls #4" },
+            { "13_03_00149", "Observing - Coin Near Gear on Wall #1" },
+            { "13_03_00148", "Observing - Coin Near Gear on Wall #2" },
+            { "13_03_00147", "Observing - Coin Near Gear on Wall #3" },
+            { "13_01_00000", "Observing - Gear" },
+            { "13_03_00145", "Observing - Coin Near Gear on Wall #4" },
+            { "13_03_00144", "Observing - Coin Near Gear on Wall #5" },
+            { "13_03_00143", "Observing - Coin Near Gear on Wall #6" },
+            { "13_03_00150", "Observing - Coin on First Wall Segment Right of Gear #1" },
+            { "13_03_00152", "Observing - Coin on First Wall Segment Right of Gear #2" },
+            { "13_03_00154", "Observing - Coin on First Wall Segment Right of Gear #3" },
+            { "13_03_00156", "Observing - Coin on First Wall Segment Right of Gear #4" },
+            { "13_03_00158", "Observing - Coin on First Wall Segment Right of Gear #5" },
+            { "13_03_00160", "Observing - Coin on First Wall Segment Right of Gear #6" },
+            { "13_03_00151", "Observing - Coin on First Wall Segment Left of Gear #1" },
+            { "13_03_00153", "Observing - Coin on First Wall Segment Left of Gear #2" },
+            { "13_03_00155", "Observing - Coin on First Wall Segment Left of Gear #3" },
+            { "13_03_00157", "Observing - Coin on First Wall Segment Left of Gear #4" },
+            { "13_03_00159", "Observing - Coin on First Wall Segment Left of Gear #5" },
+            { "13_03_00161", "Observing - Coin on First Wall Segment Left of Gear #6" },
+            { "13_03_00164", "Observing - Coin on Second Wall Segment Left of Gear #1" },
+            { "13_03_00166", "Observing - Coin on Second Wall Segment Left of Gear #2" },
+            { "13_03_00168", "Observing - Coin on Second Wall Segment Left of Gear #3" },
+            { "13_03_00170", "Observing - Coin on Second Wall Segment Left of Gear #4" },
         };
 
         [Description("Observing - Wall Section Nearest Rocky Cliff Area")]
@@ -7290,6 +7313,61 @@ namespace YellowTaxiAP
             { "13_03_00189", "Observing - Coin on Wall Section Nearest Rocky Cliff Area #9" },
             { "13_03_00191", "Observing - Coin on Wall Section Nearest Rocky Cliff Area #10" },
             { "13_03_00193", "Observing - Coin on Wall Section Nearest Rocky Cliff Area #11" },
+        };
+
+        [Description("Observing - Rear Wall Section Near Ocean")]
+        public static Dictionary<string, string> ObservingWallSectionNearOcean = new()
+        {
+            { "13_03_00204", "Observing - Coin on Left Rear Wall Section Near Ocean #1" },
+            { "13_03_00205", "Observing - Coin on Left Rear Wall Section Near Ocean #2" },
+            { "13_03_00206", "Observing - Coin on Left Rear Wall Section Near Ocean #3" },
+            { "13_03_00207", "Observing - Coin on Left Rear Wall Section Near Ocean #4" },
+            { "13_03_00208", "Observing - Coin on Left Rear Wall Section Near Ocean #5" },
+            { "13_03_00209", "Observing - Coin on Left Rear Wall Section Near Ocean #6" },
+            { "13_03_00210", "Observing - Coin on Left Rear Wall Section Near Ocean #7" },
+            { "13_03_00211", "Observing - Coin on Left Rear Wall Section Near Ocean #8" },
+            { "13_03_00212", "Observing - Coin on Left Rear Wall Section Near Ocean #9" },
+            { "13_03_00213", "Observing - Coin on Left Rear Wall Section Near Ocean #10" },
+            { "13_03_00214", "Observing - Coin on Left Rear Wall Section Near Ocean #11" },
+            { "13_03_00215", "Observing - Coin on Left Rear Wall Section Near Ocean #12" },
+        };
+
+        [Description("Observing - Awkwardly Positioned Walls")]
+        public static Dictionary<string, string> ObservingAwkwardlyPositionedWalls = new()
+        {
+            { "13_03_00172", "Observing - Coin on Left Wall by Ocean #1" },
+            { "13_03_00174", "Observing - Coin on Left Wall by Ocean #2" },
+            { "13_03_00176", "Observing - Coin on Left Wall by Ocean #3" },
+            { "13_03_00178", "Observing - Coin on Left Wall by Ocean #4" },
+            { "13_03_00180", "Observing - Coin on Left Wall by Ocean #5" },
+            { "13_03_00182", "Observing - Coin on Left Wall by Ocean #6" },
+            { "13_03_00184", "Observing - Coin on Left Wall by Ocean #7" },
+            { "13_03_00186", "Observing - Coin on Left Wall by Ocean #8" },
+            { "13_03_00188", "Observing - Coin on Left Wall by Ocean #9" },
+            { "13_03_00190", "Observing - Coin on Left Wall by Ocean #10" },
+            { "13_03_00192", "Observing - Coin on Left Wall by Ocean #11" },
+            { "13_03_00194", "Observing - Coin on Left Wall by Ocean #12" },
+            { "13_03_00195", "Observing - Coin on Left Wall by Ocean #13" },
+            { "13_03_00196", "Observing - Coin on Left Wall by Ocean #14" },
+            { "13_03_00197", "Observing - Coin on Left Wall by Ocean #15" },
+            { "13_03_00198", "Observing - Coin on Left Wall by Ocean #16" },
+            { "13_03_00199", "Observing - Coin on Left Wall by Ocean #17" },
+            { "13_03_00200", "Observing - Coin on Left Wall by Ocean #18" },
+            { "13_03_00201", "Observing - Coin on Left Wall by Ocean #19" },
+            { "13_03_00202", "Observing - Coin on Left Wall by Ocean #20" },
+            { "13_03_00203", "Observing - Coin on Left Wall by Ocean #21" },
+            { "13_03_00163", "Observing - Coin on Second Wall Segment Right of Gear #1" },
+            { "13_03_00165", "Observing - Coin on Second Wall Segment Right of Gear #2" },
+            { "13_03_00167", "Observing - Coin on Second Wall Segment Right of Gear #3" },
+            { "13_03_00169", "Observing - Coin on Second Wall Segment Right of Gear #4" },
+            { "13_03_00171", "Observing - Coin on Second Wall Segment Right of Gear #5" },
+        };
+
+        [Description("Observing - Wall Towers")]
+        public static Dictionary<string, string> ObservingWallTowers = new()
+        {
+            { "13_03_00265", "Observing - Coin Bag on Ocean Wall Tower #1" },
+            { "13_03_00266", "Observing - Coin Bag on Ocean Wall Tower #2" },
         };
 
         [Description("Observing - Inside the Walls")]
@@ -7369,6 +7447,33 @@ namespace YellowTaxiAP
             { "13_03_00300", "Observing - Coin Bag on Wall Flat-Topped Tower" },
         };
 
+        [Description("Observing - Tower Structure Above Cliff Area")]
+        public static Dictionary<string, string> ObservingTowerStructureAboveCliffArea = new()
+        {
+            { "13_01_00001", "Observing - Gear - Tower Above Upper Rocky Cliff Area" },
+            { "13_03_00333", "Observing - Coin on Tower Bridge Above Upper Rocky Cliff Area #1" },
+            { "13_03_00334", "Observing - Coin on Tower Bridge Above Upper Rocky Cliff Area #2" },
+            { "13_03_00335", "Observing - Coin on Tower Bridge Above Upper Rocky Cliff Area #3" },
+            { "13_03_00336", "Observing - Coin on Tower Bridge Above Upper Rocky Cliff Area #4" },
+            { "13_03_00337", "Observing - Coin on Tower Bridge Above Upper Rocky Cliff Area #5" },
+            { "13_03_00338", "Observing - Coin on Tower Bridge Above Upper Rocky Cliff Area #6" },
+            { "13_03_00339", "Observing - Coin on Tower Bridge Above Upper Rocky Cliff Area #7" },
+            { "13_03_00354", "Observing - Coin on Tower Bridge Below The Green Place Exit Bridge #1" },
+            { "13_03_00353", "Observing - Coin on Tower Bridge Below The Green Place Exit Bridge #2" },
+            { "13_03_00352", "Observing - Coin on Tower Bridge Below The Green Place Exit Bridge #3" },
+            { "13_03_00351", "Observing - Coin on Tower Bridge Below The Green Place Exit Bridge #4" },
+            { "13_03_00350", "Observing - Coin on Tower Bridge Below The Green Place Exit Bridge #5" },
+            { "13_03_00349", "Observing - Coin on Tower Bridge Below The Green Place Exit Bridge #6" },
+            { "13_03_00348", "Observing - Coin on Tower Bridge Below The Green Place Exit Bridge #7" },
+            { "13_03_00347", "Observing - Coin on Tower Bridge Below The Green Place Exit Bridge #8" },
+            { "13_03_00346", "Observing - Coin on Tower Bridge Below The Green Place Exit Bridge #9" },
+            { "13_03_00371", "Observing - Coin on Tower Below The Green Place Exit Brdige #1" },
+            { "13_03_00374", "Observing - Coin on Tower Below The Green Place Exit Brdige #2" },
+            { "13_03_00373", "Observing - Coin on Tower Below The Green Place Exit Brdige #3" },
+            { "13_03_00372", "Observing - Coin on Tower Below The Green Place Exit Brdige #4" },
+            { "13_03_00375", "Observing - Coin on Tower Below The Green Place Exit Brdige #5" },
+        };
+
         [Description("Observing - Tower Hat")]
         public static Dictionary<string, string> ObservingTowerHat = new()
         {
@@ -7378,7 +7483,7 @@ namespace YellowTaxiAP
         [Description("Observing - The Green Place Exit Platform")]
         public static Dictionary<string, string> ObservingGreenPlaceExitPlatform = new()
         {
-            { "13_09_00640", "Observing - Checkpoint - Near The Green Place Exit" },
+            { "13_09_00640", "Observing - Checkpoint Near The Green Place Exit" },
             { "13_03_00419", "Observing - Coin on Bridge Leading From The Green Place Exit #1" },
             { "13_03_00418", "Observing - Coin on Bridge Leading From The Green Place Exit #2" },
             { "13_03_00417", "Observing - Coin on Bridge Leading From The Green Place Exit #3" },
@@ -7391,6 +7496,14 @@ namespace YellowTaxiAP
             { "13_03_00410", "Observing - Coin on Bridge Leading From The Green Place Exit #10" },
             { "13_03_00409", "Observing - Coin Bag on Bridge Leading From The Green Place Exit" },
             { "13_03_00376", "Observing - Chest on Wall Tower Behind Castle" },
+            { "13_02_00001", "Observing - Bunny - Tower Near The Green Place Exit" },
+        };
+
+        [Description("Observing - Towers on The Green Place Exit Platform")]
+        public static Dictionary<string, string> ObservingTowersOnTheGreenPlaceExitPlatform = new()
+        {
+            { "13_03_00454", "Observing - Coin Bag on Tower Above The Green Place Exit Bridge" },
+            { "13_03_00456", "Observing - Chest on Tower Above The Green Place Exit Bridge" },
         };
 
         [Description("Observing - Broken Bridge")]
@@ -7406,7 +7519,6 @@ namespace YellowTaxiAP
             { "13_03_00400", "Observing - Coin on Broken Bridge Towards Telescope #8" },
             { "13_03_00399", "Observing - Coin on Broken Bridge Towards Telescope #9" },
             { "13_03_00398", "Observing - Coin on Broken Bridge Towards Telescope #10" },
-            { "13_01_00005", "Observing - Gear - Tower on Telescope Platform" }
         };
 
         [Description("Observing - Telescope Platform")]
@@ -7423,6 +7535,7 @@ namespace YellowTaxiAP
             { "13_03_00389", "Observing - Coin on Telescope Platform #9" },
             { "13_03_00388", "Observing - Coin on Telescope Platform #10" },
             { "13_21_00005", "Observing - Cheese on Telescope Platform" },
+            { "13_01_00005", "Observing - Gear - Tower on Telescope Platform" }
         };
 
         [Description("Observing - Rooftop Area")]
@@ -7470,7 +7583,6 @@ namespace YellowTaxiAP
         [Description("Observing - Castle Rooftop Lower Towers")]
         public static Dictionary<string, string> ObservingCastleRooftopLowerTowers = new()
         {
-            { "13_02_00001", "Observing - Bunny - Tower Near The Green Place Exit" },
             { "13_03_00461", "Observing - Coin Bag on Castle Rooftop Tower #1" },
             { "13_03_00460", "Observing - Coin Bag on Castle Rooftop Tower #2" },
         };
@@ -7666,6 +7778,49 @@ namespace YellowTaxiAP
             { "13_03_00072", "Rooftops - Coin Bag on Roof in Front of Start" },
         };
 
+        [Description("Rooftops - High Ground")]
+        public static Dictionary<string, string> RooftopsHighGround = new()
+        {
+            { "13_03_00126", "Rooftops - Coin Near Gear on Rectangular Building's Roof #1" },
+            { "13_03_00125", "Rooftops - Coin Near Gear on Rectangular Building's Roof #2" },
+            { "13_01_00010", "Rooftops - Gear - Rectangular Building's Roof" },
+            { "13_03_00123", "Rooftops - Coin Near Gear on Rectangular Building's Roof #3" },
+            { "13_03_00122", "Rooftops - Coin Near Gear on Rectangular Building's Roof #4" },
+            { "13_03_00296", "Rooftops - Coin Bag on Lone Tower" },
+            { "13_03_00301", "Rooftops - Coin on Lone Tower" },
+            { "13_03_00364", "Rooftops - Coin on Midway Point Tower" },
+            { "13_09_01780", "Rooftops - Checkpoint at Midway Point" },
+            { "13_03_00272", "Rooftops - Coin Underneath Midway Checkpoint #1" },
+            { "13_03_00273", "Rooftops - Coin Underneath Midway Checkpoint #2" },
+            { "13_03_00274", "Rooftops - Coin Underneath Midway Checkpoint #3" },
+            { "13_03_00275", "Rooftops - Coin Underneath Midway Checkpoint #4" },
+            { "13_03_00276", "Rooftops - Coin Underneath Midway Checkpoint #5" },
+            { "13_03_00277", "Rooftops - Coin Underneath Midway Checkpoint #6" },
+            { "13_03_00278", "Rooftops - Coin Underneath Midway Checkpoint #7" },
+            { "13_03_00279", "Rooftops - Coin Underneath Midway Checkpoint #8" },
+            { "13_03_00280", "Rooftops - Coin Underneath Midway Checkpoint #9" },
+            { "13_03_00281", "Rooftops - Coin Underneath Midway Checkpoint #10" },
+            { "13_03_00282", "Rooftops - Coin Underneath Midway Checkpoint #11" },
+            { "13_03_00361", "Rooftops - Coin Between Towers After Checkpoint #1" },
+            { "13_03_00362", "Rooftops - Coin Between Towers After Checkpoint #2" },
+            { "13_03_00363", "Rooftops - Coin Between Towers After Checkpoint #3" },
+            { "13_03_00358", "Rooftops - Coin Between Towers After Checkpoint #4" },
+            { "13_03_00360", "Rooftops - Coin Between Towers After Checkpoint #5" },
+            { "13_03_00355", "Rooftops - Coin Between Towers After Checkpoint #6" },
+            { "13_03_00356", "Rooftops - Coin Between Towers After Checkpoint #7" },
+            { "13_03_00357", "Rooftops - Coin Between Towers After Checkpoint #8" },
+            { "13_03_00294", "Rooftops - Coin on Higher Flat-Topped Tower After Checkpoint #1" },
+            { "13_03_00291", "Rooftops - Coin on Higher Flat-Topped Tower After Checkpoint #2" },
+            { "13_03_00292", "Rooftops - Coin Bag on Higher Flat-Topped Tower After Checkpoint" },
+            { "13_03_00293", "Rooftops - Coin on Higher Flat-Topped Tower After Checkpoint #3" },
+            { "13_03_00290", "Rooftops - Coin on Higher Flat-Topped Tower After Checkpoint #4" },
+            { "13_03_00271", "Rooftops - Coin on Lower Flat-Topped Tower After Checkpoint #1" },
+            { "13_03_00268", "Rooftops - Coin on Lower Flat-Topped Tower After Checkpoint #2" },
+            { "13_03_00269", "Rooftops - Coin on Lower Flat-Topped Tower After Checkpoint #3" },
+            { "13_03_00270", "Rooftops - Coin on Lower Flat-Topped Tower After Checkpoint #4" },
+            { "13_03_00267", "Rooftops - Coin on Lower Flat-Topped Tower After Checkpoint #5" },
+        };
+
         [Description("Rooftops - Final Collapsing Bridge Area")]
         public static Dictionary<string, string> RooftopsFinalCollapsingBridgeArea = new()
         {
@@ -7693,14 +7848,16 @@ namespace YellowTaxiAP
 
         public static Dictionary<string, string> RuinedObservatorySpecialRules = new()
         {
-            { "Observing - Chest on Lone Tower Near Start", "B1 & X1/GP/J1 | GP+J2" },
+            { "Observing - Chest on Lone Tower Near Start", "B1 & X2/GP/J1 | GP+J2" },
             { "Observing - Chest on Small Tower Left of Entrance", "X1 & J1/B1 | GP | X-1+J2" },
-            { "Observing - Chest on Gears Behind Castle", $"GP/J1 | X1+B1 | X1+{{{GetDescription(nameof(ObservingGreenPlaceExitPlatform))}}}" },
+            { "Observing - Chest on Gears Behind Castle", $"GP/J1 | X1+B1 | X1 & {{{GetDescription(nameof(ObservingGreenPlaceExitPlatform))}}}" },
             { "Observing - Gear - Side Tower Near The Green Place Exit", "GP/B1/J1" },
+            { "Observing - Gear - Tower Above Upper Rocky Cliff Area", "GP/B1/J1" },
+            { "Observing - Bunny - Tower Near The Green Place Exit", $"{{{GetDescription(nameof(ObservingCastleRooftopLowerTowers))}}} | X1+GP | X2+J1" },
             { "Observing - Coin on Castle Rooftop Tower", $"{{{GetDescription(nameof(ObservingCastleRooftopLowerTowers))}}} | X1+J2" },
             { "Observing - Gear - Tower on Telescope Platform", "B2 & X1/J1/GP" },
             { "Observing - Chest on Wall Tower Behind Castle", "B1/J1" },
-            { "The Green Place - Gear - On Bookcase on Ground Floor", $"GP/J1 | X1+B1 | X2+{{{GetDescription(nameof(ObservingRooftopArea))}}}" },
+            { "The Green Place - Gear - On Bookcase on Ground Floor", $"GP/J1 | X1+B1 | X2 & {{{GetDescription(nameof(ObservingRooftopArea))}}}" },
             { "Rooftops - Bunny - On Entrance", "B1/GP" },
         };
 
@@ -9129,11 +9286,16 @@ namespace YellowTaxiAP
             new(GetDescription(nameof(ObservingEntranceArchway)), ObservingEntranceArchway),
             new(GetDescription(nameof(ObservingLowWalls)), ObservingLowWalls),
             new(GetDescription(nameof(ObservingWallSectionNearCliff)), ObservingWallSectionNearCliff),
+            new(GetDescription(nameof(ObservingWallSectionNearOcean)), ObservingWallSectionNearOcean),
+            new(GetDescription(nameof(ObservingAwkwardlyPositionedWalls)), ObservingAwkwardlyPositionedWalls),
+            new(GetDescription(nameof(ObservingWallTowers)), ObservingWallTowers),
             new(GetDescription(nameof(ObservingInsideTheWalls)), ObservingInsideTheWalls),
             new(GetDescription(nameof(ObservingCliffOutcrop)), ObservingCliffOutcrop),
             new(GetDescription(nameof(ObservingFlatTowersAboveCliffArea)), ObservingFlatTowersAboveCliffArea),
+            new(GetDescription(nameof(ObservingTowerStructureAboveCliffArea)), ObservingTowerStructureAboveCliffArea),
             new(GetDescription(nameof(ObservingTowerHat)), ObservingTowerHat),
             new(GetDescription(nameof(ObservingGreenPlaceExitPlatform)), ObservingGreenPlaceExitPlatform),
+            new(GetDescription(nameof(ObservingTowersOnTheGreenPlaceExitPlatform)), ObservingTowersOnTheGreenPlaceExitPlatform),
             new(GetDescription(nameof(ObservingBrokenBridge)), ObservingBrokenBridge),
             new(GetDescription(nameof(ObservingTelescopePlatform)), ObservingTelescopePlatform),
             new(GetDescription(nameof(ObservingRooftopArea)), ObservingRooftopArea),
@@ -9151,6 +9313,7 @@ namespace YellowTaxiAP
             new(GetDescription(nameof(TheGreenPlaceUpperFloorsHighGround)), TheGreenPlaceUpperFloorsHighGround),
             new(GetDescription(nameof(RooftopsStartingArea)), RooftopsStartingArea),
             new(GetDescription(nameof(RooftopsRoofInFrontOfStart)), RooftopsRoofInFrontOfStart),
+            new(GetDescription(nameof(RooftopsHighGround)), RooftopsHighGround),
             new(GetDescription(nameof(RooftopsFinalCollapsingBridgeArea)), RooftopsFinalCollapsingBridgeArea),
 
             // Tosla HQ Areas
@@ -9621,11 +9784,16 @@ namespace YellowTaxiAP
                     ObservingEntranceArchway,
                     ObservingLowWalls,
                     ObservingWallSectionNearCliff,
+                    ObservingWallSectionNearOcean,
+                    ObservingAwkwardlyPositionedWalls,
+                    ObservingWallTowers,
                     ObservingInsideTheWalls,
                     ObservingCliffOutcrop,
                     ObservingFlatTowersAboveCliffArea,
+                    ObservingTowerStructureAboveCliffArea,
                     ObservingTowerHat,
                     ObservingGreenPlaceExitPlatform,
+                    ObservingTowersOnTheGreenPlaceExitPlatform,
                     ObservingBrokenBridge,
                     ObservingTelescopePlatform,
                     ObservingRooftopArea,
@@ -9643,6 +9811,7 @@ namespace YellowTaxiAP
                     TheGreenPlaceUpperFloorsHighGround,
                     RooftopsStartingArea,
                     RooftopsRoofInFrontOfStart,
+                    RooftopsHighGround,
                     RooftopsFinalCollapsingBridgeArea,
                 ]
             },
@@ -10166,7 +10335,7 @@ namespace YellowTaxiAP
                     new RegionConnection(MoriosLabFifthFloorCrashTestArea, "X3+J1"),
                     new RegionConnection(MoriosLabOutOfBounds, "SCOOB"),
                     new RegionConnection(MoriosLabFourthFloor, "X3+OOB+B1"),
-                    new RegionConnection(MoriosLabFinalFloorBunnyShortcutLower, "X3+J1"),
+                    new RegionConnection(MoriosLabFinalFloorBunnyShortcutLower, "X2+J1 & X3/B1"),
                 ]
             },
             {
@@ -10374,6 +10543,7 @@ namespace YellowTaxiAP
                     new RegionConnection(MoriosLabFifthFloorShortcutPipe, "J1+Password"),
                     new RegionConnection(MoriosLabFifthFloorLowerLedge, "B2 | X1/J1 & B1 | J2 | X1+J1"),
                     new RegionConnection(MoriosLabFifthFloorMoriosMindArea, "Password"),
+                    new RegionConnection("Morio's Lab - Ruined Observatory Portal", "{PORTAL}Ruined Observatory", ConnectionType.Warp, "PortalRuinedObservatory"),
                 ]
             },
             {
@@ -10451,7 +10621,8 @@ namespace YellowTaxiAP
             {
                 GetDescription(nameof(MoriosLabFinalFloor)),
                 [
-                    new RegionConnection("Morio's Lab - Ruined Observatory Portal", "{PORTAL}Ruined Observatory", ConnectionType.Warp, "PortalRuinedObservatory"),
+                    new RegionConnection("Morio's Lab - Tosla HQ Portal", "{PORTAL}Tosla HQ", ConnectionType.Warp, "PortalToslaHQ"),
+                    new RegionConnection("Morio's Lab - The Moon Portal", "{PORTAL}The Moon", ConnectionType.Warp, "PortalTheMoon"),
                     new RegionConnection(MoriosLabFifthFloorHighPillars, "J1 | X1+B1"),
                     new RegionConnection(MoriosLabFinalFloorPipes, "J1"),
                     new RegionConnection(MoriosLabFinalFloorCatwalk, "J2 | J1+X1"),
@@ -10475,7 +10646,7 @@ namespace YellowTaxiAP
             {
                 GetDescription(nameof(MoriosLabFinalFloorBunnyShortcutLower)),
                 [
-                    new RegionConnection(MoriosLabFinalFloorBunnyShortcutUpper, "X3+J1"),
+                    new RegionConnection(MoriosLabFinalFloorBunnyShortcutUpper, "X2+J1 & X3/B1"),
                     new RegionConnection(MoriosLabGroundFloorFirstWrench, "FGU"),
                     new RegionConnection(MoriosLabBunnyLedge, "FGU"),
                     new RegionConnection(MoriosLabGroundFloorOrangeBlocks, "FGU"),
@@ -11811,12 +11982,13 @@ namespace YellowTaxiAP
                 [
                     new RegionConnection(ObservingEntranceArchway, "GP/B1/J1"),
                     new RegionConnection(ObservingLowWalls, "GP/B1/J1"),
+                    new RegionConnection(ObservingWallSectionNearCliff, "GP"),
                 ]
             },
             {
                 GetDescription(nameof(ObservingEntranceArchway)),
                 [
-                    // No connections
+                    new RegionConnection(ObservingWallTowers, "X1+B1")
                 ]
             },
             {
@@ -11824,19 +11996,44 @@ namespace YellowTaxiAP
                 [
                     new RegionConnection(ObservingStartingArea, "SAR"),
                     new RegionConnection(ObservingInsideTheWalls),
+                    new RegionConnection(ObservingWallSectionNearCliff, "J1"),
+                    new RegionConnection(ObservingWallSectionNearOcean, "J1"),
+                    new RegionConnection(ObservingAwkwardlyPositionedWalls, "J1"),
+                    new RegionConnection(ObservingWallTowers, "J1 & X1/GP | J2"),
                 ]
             },
             {
                 GetDescription(nameof(ObservingWallSectionNearCliff)),
                 [
                     new RegionConnection(ObservingInsideTheWalls),
-                    new RegionConnection(ObservingStartingArea),
+                    new RegionConnection(ObservingStartingArea, "SAR"),
+                ]
+            },
+            {
+                GetDescription(nameof(ObservingWallSectionNearOcean)),
+                [
+                    // No connections
+                ]
+            },
+            {
+                GetDescription(nameof(ObservingAwkwardlyPositionedWalls)),
+                [
+                    // No connections
+                ]
+            },
+            {
+                GetDescription(nameof(ObservingWallTowers)),
+                [
+                    new RegionConnection(ObservingRooftopArea, "X1+B1")
                 ]
             },
             {
                 GetDescription(nameof(ObservingInsideTheWalls)),
                 [
                     new RegionConnection(ObservingLowWalls, "GP/J1"),
+                    new RegionConnection(ObservingWallSectionNearCliff, "GP"),
+                    new RegionConnection(ObservingWallSectionNearOcean, "GP"),
+                    new RegionConnection(ObservingAwkwardlyPositionedWalls, "GP"),
                     new RegionConnection(ObservingCliffOutcrop, "GP/B1/J1"),
                     new RegionConnection("Observing - Castle Entrance", TheGreenPlaceLowerFloors, ConnectionType.Subwarp),
                 ]
@@ -11844,7 +12041,8 @@ namespace YellowTaxiAP
             {
                 GetDescription(nameof(ObservingCliffOutcrop)),
                 [
-                    new RegionConnection(ObservingFlatTowersAboveCliffArea, "J1"),
+                    new RegionConnection(ObservingFlatTowersAboveCliffArea, "J1 | B1+GP"),
+                    new RegionConnection(ObservingTowerStructureAboveCliffArea, "J1 | B1+GP"),
                     new RegionConnection(ObservingTowerHat, "X2"),
                     new RegionConnection(ObservingWallSectionNearCliff),
                 ]
@@ -11856,13 +12054,28 @@ namespace YellowTaxiAP
                 ]
             },
             {
+                GetDescription(nameof(ObservingTowerStructureAboveCliffArea)),
+                [
+                    new RegionConnection(ObservingGreenPlaceExitPlatform, "GP/J1"),
+                    new RegionConnection(ObservingCliffOutcrop),
+                ]
+            },
+            {
                 GetDescription(nameof(ObservingGreenPlaceExitPlatform)),
                 [
                     new RegionConnection("Observing - Castle Exit", TheGreenPlaceUpperFloors, ConnectionType.Subwarp),
                     new RegionConnection(ObservingRooftopArea, "GP/J1"),
                     new RegionConnection(ObservingBrokenBridge, "GP | J1 & X1/B1"),
                     new RegionConnection(ObservingFlatTowersAboveCliffArea, "GP"),
-                    new RegionConnection(ObservingCliffOutcrop),
+                    new RegionConnection(ObservingTowerStructureAboveCliffArea),
+                    new RegionConnection(ObservingWallSectionNearOcean),
+                    new RegionConnection(ObservingTowersOnTheGreenPlaceExitPlatform, "X1 & J1/B1 | GP"),
+                ]
+            },
+            {
+                GetDescription(nameof(ObservingTowersOnTheGreenPlaceExitPlatform)),
+                [
+                    // No connections
                 ]
             },
             {
@@ -11978,7 +12191,13 @@ namespace YellowTaxiAP
             {
                 GetDescription(nameof(RooftopsRoofInFrontOfStart)),
                 [
-
+                    new RegionConnection(RooftopsHighGround, "B2 | X1+B1 & GP/X2_J1")
+                ]
+            },
+            {
+                GetDescription(nameof(RooftopsHighGround)),
+                [
+                    // new RegionConnection(RooftopsFinalCollapsingBridgeArea), // Technically this is fully redundant, as you can boost behind the start trivially
                 ]
             },
             {
