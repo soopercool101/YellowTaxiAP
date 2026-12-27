@@ -43,6 +43,8 @@ namespace YellowTaxiAP.Behaviours
                     break;
                 case "bald":
                 case "no hat":
+                case "boxers":
+                case "goddamnit, donut!":
                     newTrap = new NoHatTrap();
                     break;
                 case "burger hat":
@@ -58,8 +60,21 @@ namespace YellowTaxiAP.Behaviours
                     newTrap = new FakeTransitionTrap();
                     break;
                 case "cutscene":
-                case "pikmin":
                     newTrap = new CutsceneTrap();
+                    break;
+                case "dad":
+                    newTrap = new GameStartCutsceneTrap();
+                    break;
+                case "wishlist":
+                case "pikmin":
+                    newTrap = new WishlistCutsceneTrap();
+                    break;
+                case "framerate":
+                case "frame rate":
+                case "frame slime":
+                case "powerpoint":
+                case "stutter":
+                    newTrap = new FrameRateTrap();
                     break;
                 case "bullet time":
                     newTrap = new BulletTimeTrap();
@@ -72,12 +87,17 @@ namespace YellowTaxiAP.Behaviours
                 case "fast":
                 case "fast time":
                 case "speed up":
+                case "hispeed":
+                case "hi speed":
+                case "high speed":
+                case "enchantment":
                     newTrap = new FastTimeTrap();
                     break;
                 case "pixelate":
                 case "pixellation": // sic, how it's typed on the sheet
                 case "pixelation":
                 case "144p":
+                case "psp":
                     newTrap = new PixelateTrap();
                     break;
                 case "git gud":
@@ -95,7 +115,12 @@ namespace YellowTaxiAP.Behaviours
                     break;
                 case "cloudy skybox":
                 case "weather cloudy":
+                case "depression":
+                case "gloom":
                     newTrap = new CloudySkyboxTrap();
+                    break;
+                case "space":
+                    newTrap = new SpaceSkyboxTrap();
                     break;
                 case "furry convention":
                 case "rat infestation":
@@ -115,6 +140,8 @@ namespace YellowTaxiAP.Behaviours
                     newTrap = new FlipVerticalTrap();
                     break;
                 case "fear":
+                case "bathroom":
+                case "guest bathroom":
                     newTrap = new FearTrap();
                     break;
                 case "stun":
@@ -127,10 +154,13 @@ namespace YellowTaxiAP.Behaviours
                 case "chaos control":
                 case "paratoad":
                 case "wailnard":
+                case "blango artillery":
+                case "instant crystal":
                     newTrap = new StunTrap();
                     break;
                 case "slip":
                 case "pincercrab":
+                case "pie":
                     newTrap = new SlipTrap();
                     break;
                 case "banana peel":
@@ -139,6 +169,7 @@ namespace YellowTaxiAP.Behaviours
                     break;
                 case "flood":
                 case "underwater":
+                case "sinking":
                     newTrap = new UnderwaterTrap();
                     break;
                 case "invisible":
@@ -154,6 +185,7 @@ namespace YellowTaxiAP.Behaviours
                     newTrap = new BoostTrap();
                     break;
                 case "home":
+                case "ranch":
                     newTrap = new HomeTrap();
                     break;
                 case "level reset":
@@ -173,6 +205,9 @@ namespace YellowTaxiAP.Behaviours
                     newTrap = new PhoneTrap();
                     break;
                 case "tutorial":
+                case "help":
+                case "omo":
+                case "omotrap":
                     newTrap = new TutorialTrap();
                     break;
                 case "dialogue":
@@ -206,10 +241,31 @@ namespace YellowTaxiAP.Behaviours
                 case "zoom out":
                     newTrap = new ZoomOutTrap();
                     break;
+                case "camera":
+                    newTrap = Random.RandomRangeInt(0, 4) switch
+                    {
+                        0 => new ZoomInTrap(),
+                        1 => new ZoomOutTrap(),
+                        2 => new FlipHorizontalTrap(),
+                        _ => new FlipVerticalTrap()
+                    };
+                    break;
                 case "angry car":
                 case "tarr":
                 case "thwimp":
+                case "army":
+                case "ghost":
                     newTrap = new AngryCarTrap();
+                    break;
+                case "bomb car":
+                case "chaser":
+                    newTrap = new BombCarTrap();
+                    break;
+                case "bee":
+                case "buyon":
+                case "police":
+                case "summon":
+                    newTrap = new AngryCarSwarmTrap();
                     break;
                 case "crt":
                 case "crt filter":
@@ -218,6 +274,12 @@ namespace YellowTaxiAP.Behaviours
                     break;
                 case "debug level":
                     newTrap = new DebugLevelTrap();
+                    break;
+                case "energy drain":
+                case "depletion":
+                case "dry":
+                case "mana drain":
+                    newTrap = new EnergyDrainTrap();
                     break;
             }
 
@@ -461,7 +523,8 @@ namespace YellowTaxiAP.Behaviours
 
         public bool Activated;
 
-        public static int lastCutsceneId = -1;
+        public static int LastCutsceneId = -1;
+        public virtual int ForcedCutsceneId => -1;
         public static GameObject Instance;
 
 
@@ -488,12 +551,20 @@ namespace YellowTaxiAP.Behaviours
                     PlayerScript.instance.myRb.velocity = new Vector3(0, 0, 0);
 
                     int cutsceneId;
-                    do
-                    {
-                        cutsceneId = Random.RandomRangeInt(0, 4);
-                    } while (cutsceneId == lastCutsceneId);
 
-                    lastCutsceneId = cutsceneId;
+                    if (ForcedCutsceneId != -1)
+                    {
+                        cutsceneId = ForcedCutsceneId;
+                    }
+                    else
+                    {
+                        do
+                        {
+                            cutsceneId = Random.RandomRangeInt(0, 4);
+                        } while (cutsceneId == LastCutsceneId);
+                    }
+
+                    LastCutsceneId = cutsceneId;
                     Instance = cutsceneId switch
                     {
                         0 => Spawn.Instance("CutsceneHolder_DemoBombossBeated", new Vector3(10000, 480, 10000)),
@@ -512,6 +583,18 @@ namespace YellowTaxiAP.Behaviours
                 }
             }
         }
+    }
+
+    public class GameStartCutsceneTrap : CutsceneTrap
+    {
+        public override string Name => "Game Start Cutscene Trap";
+        public override int ForcedCutsceneId => 2;
+    }
+
+    public class WishlistCutsceneTrap : CutsceneTrap
+    {
+        public override string Name => "Wishlist Cutscene Trap";
+        public override int ForcedCutsceneId => 0;
     }
 
     public class FrameRateTrap : Trap
@@ -740,6 +823,13 @@ namespace YellowTaxiAP.Behaviours
         public override string Name => "Cloudy Skybox Trap";
 
         public override string Skybox => "Background Dark Sky Tosla Offices";
+    }
+
+    public class SpaceSkyboxTrap : SkyboxTrap
+    {
+        public override string Name => "Space Skybox Trap";
+
+        public override string Skybox => "Background Space";
     }
 
     public class RatInfestationTrap : Trap
@@ -1243,10 +1333,32 @@ namespace YellowTaxiAP.Behaviours
     {
         public override string Name => "Angry Car Trap";
 
+        public virtual string PrefabName => "Car Angry";
+
+        public virtual int CarsToSpawn => 1;
+
         public override void TrapActivate()
         {
-            Spawn.Instance("Car Angry", PlayerScript.instance.transform.position + new Vector3(0, 5, 0));
+            var cars = CarsToSpawn;
+            for (var i = 0; i < cars; i++)
+            {
+                Spawn.Instance(PrefabName, PlayerScript.instance.transform.position + new Vector3(Random.Range(-1, 1), 5, Random.Range(-1, 1)));
+            }
         }
+    }
+
+    public class AngryCarSwarmTrap : AngryCarTrap
+    {
+        public override string Name => "Angry Car Swarm Trap";
+
+        public override int CarsToSpawn => Random.RandomRangeInt(3, 6);
+    }
+
+    public class BombCarTrap : AngryCarTrap
+    {
+        public override string Name => "Bomb Car Trap";
+
+        public override string PrefabName => "Car Bomb";
     }
 
     public class CRTFilterTrap : Trap
@@ -1352,6 +1464,16 @@ namespace YellowTaxiAP.Behaviours
             GameplayMaster.SelfRespawnClear();
             APPortalManager.QueuedSubwarp = ReturnData.Item3;
             APPortalManager.PreviousQueuedSubwarp = PreviousQueuedSubwarp;
+        }
+    }
+
+    public class EnergyDrainTrap : Trap
+    {
+        public override string Name => "Energy Drain Trap";
+
+        public override void TrapActivate()
+        {
+            PlayerScript.instance.flipOWill_CooldownTimer = PlayerScript.instance.flipOWill_CooldownTimerLastResetValue = PlayerScript.instance.flipOWill_CooldownTimerRESET * 5;
         }
     }
 }
