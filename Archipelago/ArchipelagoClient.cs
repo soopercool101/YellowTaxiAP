@@ -121,6 +121,12 @@ public class ArchipelagoClient
         800008,
         // Dream Machine
         12_10_00012,
+        // Loresanity
+        131200001,
+        131200002,
+        131200003,
+        131200004,
+        131200005,
         // Early Doggo
         (long)Identifiers.NotableLocations.Doggo + 10000,
         // Arcade Panik Psycho Taxi Cartridge
@@ -131,6 +137,8 @@ public class ArchipelagoClient
         (long)Identifiers.NotableLocations.HubPizzaWheels + (1_00_00000 * (long)Data.LevelId.L2_PizzaTime),
         // Pizza King
         (long)Identifiers.NotableLocations.HubPizzaKing + (1_00_00000 * (long)Data.LevelId.L2_PizzaTime),
+        // Golden Propeller
+        (long)Identifiers.NotableLocations.HubGoldenPropeller + (1_00_00000 * (long)Data.LevelId.L13_StarmanCastle),
     ];
 
     public bool LocationNeedsScouting(long location)

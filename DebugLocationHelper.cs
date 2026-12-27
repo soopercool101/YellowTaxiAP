@@ -1370,7 +1370,7 @@ namespace YellowTaxiAP
             { "Granny's Island - Coin Bag on Brown Cliffside Cabin", "X1/J1/GP" },
             { "Granny's Island - Coin Bag on Green Cliffside Cabin", "X1/J1/GP" },
             { "Pizza Oven - Gear", "B1 & X1/J1 | X2+NSAR+GP+J1 | X3+J1" },
-            { "Morio's Lab - Coin on Second Floor After Pizza Time Portal #3", "X2/FGU" },
+            { "Morio's Lab - Coin on Second Floor After Pizza Time Portal #3", "X1+B1 | FGU" },
             { "Ice Cream Truck - Gear - Lower Path in Bomb Block", $"X1/J1 | {{{GetDescription(nameof(HubIceCreamTruckHighGround))}}}" },
         };
 
@@ -10335,7 +10335,7 @@ namespace YellowTaxiAP
                     new RegionConnection(MoriosLabFifthFloorCrashTestArea, "X3+J1"),
                     new RegionConnection(MoriosLabOutOfBounds, "SCOOB"),
                     new RegionConnection(MoriosLabFourthFloor, "X3+OOB+B1"),
-                    new RegionConnection(MoriosLabFinalFloorBunnyShortcutLower, "X2+J1 & X3/B1"),
+                    new RegionConnection(MoriosLabFinalFloorBunnyShortcutLower, "FGU & X2+J1 & X3/B1"),
                 ]
             },
             {
@@ -10412,7 +10412,7 @@ namespace YellowTaxiAP
                     new RegionConnection(MoriosLabThirdFloorWrenchesLower, "FGU+B2"),
                     new RegionConnection(MoriosLabThirdFloorWrenchesMiddle, "FGU+B2"),
                     new RegionConnection(MoriosLabThirdFloorWrenchesUpper, "FGU+B2"),
-                    new RegionConnection(MoriosLabSecondFloorAboveDemoWall, "B2 | X3+J1"),
+                    new RegionConnection(MoriosLabSecondFloorAboveDemoWall, "B2 | X2+B1 & X3+J1"),
                     new RegionConnection(MoriosLabSecondFloorAfterDemoWall, "J2 | X1 & B1/J1"),
                 ]
             },

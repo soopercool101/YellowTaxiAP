@@ -494,6 +494,13 @@ namespace YellowTaxiAP.Managers
                                            Plugin.ArchipelagoClient.LocationUncleared(2_01_00007) ||
                                            (!Plugin.SlotData.ShufflePizzaKing && !APSaveController.MiscSave.HasPizzaKing);
                 }
+                // Morio in Ruined Observatory grants propeller if unshuffled, or a multiworld item if shuffled
+                else if (GameplayMaster.instance.levelId == Data.LevelId.L13_StarmanCastle && self.myId == 0)
+                {
+                    shouldBeGameRelevant = Plugin.SlotData.ShuffleGoldenPropeller
+                        ? Plugin.ArchipelagoClient.LocationUncleared(13_11_00013)
+                        : !APSaveController.MiscSave.HasGoldenPropeller;
+                }
                 // Pizza Chef handles itself in own awake
                 else if (self is PersonPizzaCheff)
                 {
@@ -639,6 +646,11 @@ namespace YellowTaxiAP.Managers
                 Data.LevelId.L13_StarmanCastle, new Dictionary<string, long>
                 {
                     { "DIALOGUE_STARMAN_CASTLE_COMPUTER_CHECK", -1 },
+                    { "DIALOGUE_STARMAN_CASTLE_DIARY_1", 13_12_00001 },
+                    { "DIALOGUE_STARMAN_CASTLE_DIARY_2", 13_12_00002 },
+                    { "DIALOGUE_STARMAN_CASTLE_DIARY_3", 13_12_00003 },
+                    { "DIALOGUE_STARMAN_CASTLE_DIARY_4", 13_12_00004 },
+                    { "DIALOGUE_STARMAN_CASTLE_DIARY_5", 13_12_00005 },
                 }
             },
         };
@@ -2162,7 +2174,7 @@ namespace YellowTaxiAP.Managers
                         {
                             if (!APCollectableManager.GoldenPropellerActive)
                             {
-                                self.dialogues[self.dialogues.Length - 1] = $"You'll want to find the blueprints for the {SetTextColor("Golden Propeller", DialogueColors.RedYellow)}!";
+                                self.dialogues[self.dialogues.Length - 1] = $"You'll want to find the blueprints for the {SetTextColor("Golden Propeller", DialogueColors.OrangeYellow)}!";
                             }
 
                             var propellerLocation = 13_00_00000 + (long)Identifiers.NotableLocations.HubGoldenPropeller;
@@ -2177,6 +2189,36 @@ namespace YellowTaxiAP.Managers
                             propellerTextSoundNames.Add(propellerTextSoundNames.First());
                             self.textSoundNames = propellerTextSoundNames.ToArray();
                         }
+                        break;
+                    case "DIALOGUE_STARMAN_CASTLE_DIARY_1":
+                    case "DIALOGUE_STARMAN_CASTLE_DIARY_2":
+                    case "DIALOGUE_STARMAN_CASTLE_DIARY_3":
+                    case "DIALOGUE_STARMAN_CASTLE_DIARY_4":
+                    case "DIALOGUE_STARMAN_CASTLE_DIARY_5":
+                        var diaryNumber = int.Parse(dialogueCapsule.key.Last().ToString());
+                        var diaryLocation = Identifiers.GetLocationId(Data.LevelId.L13_StarmanCastle, 12, diaryNumber);
+                        if (Plugin.ArchipelagoClient.LocationUncleared(diaryLocation))
+                        {
+                            var diaryDialogue = self.dialogues.ToList();
+                            var diarySoundNames = new List<string>();
+                            var diaryNames = new List<string>();
+
+                            foreach (var _ in diaryDialogue)
+                            {
+                                diarySoundNames.Add(self.textSoundNames[0]);
+                                diaryNames.Add(self.names[0]);
+                            }
+
+                            diaryDialogue.Add($"What's this? In the pages of the diary, you found {GetItemText(diaryLocation)}!");
+                            diarySoundNames.Add("SoundTextNarrator");
+                            diaryNames.Add(LocalizationManager.GetTermTranslation("NAME_NARRATOR"));
+
+                            self.dialogues = diaryDialogue.ToArray();
+                            self.textSoundNames = diarySoundNames.ToArray();
+                            self.names = diaryNames.ToArray();
+                            QueuedItem = diaryLocation;
+                        }
+
                         break;
                     case "DIALOGUE_HAT_SELLER_JUST_TALK_1":
                         if (!Plugin.ArchipelagoClient.LocationUncleared((long)Identifiers.NotableLocations.HatWorldMembership))
