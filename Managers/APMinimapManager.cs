@@ -191,12 +191,12 @@ namespace YellowTaxiAP.Managers
 
                             break;
                         case Data.LevelId.Hub:
-                            var grannysInaccessible = !APAreaStateManager.LabDoorUnlocked && Plugin.SlotData.StartInLab;
+                            var grannysInaccessible = Plugin.SlotData.LockedMoriosLab && !APAreaStateManager.LabDoorUnlocked && Plugin.SlotData.StartInLab;
                             switch (self.myMapAreaScriptableObject.areaName)
                             {
                                 case "LEVEL_NAME_GRANNY_ISLAND" when grannysInaccessible:
                                 case "MAP_AREA_NAME_GRANNY_ISLAND_BONUS_LAWYER_ROOM" when grannysInaccessible:
-                                case "MAP_AREA_NAME_GRANNY_ISLAND_LAB" when !APAreaStateManager.LabDoorUnlocked && !Plugin.SlotData.StartInLab:
+                                case "MAP_AREA_NAME_GRANNY_ISLAND_LAB" when Plugin.SlotData.LockedMoriosLab && !APAreaStateManager.LabDoorUnlocked && !Plugin.SlotData.StartInLab:
                                 case "MAP_AREA_NAME_GRANNY_ISLAND_BONUS_BOMBS" when grannysInaccessible || !APAreaStateManager.GelaToniReceived:
                                 case "MAP_AREA_NAME_GRANNY_ISLAND_BONUS_PIZZA" when grannysInaccessible || !APAreaStateManager.PizzaKingReceived:
                                 case "MAP_AREA_NAME_GRANNY_ISLAND_BONUS_CRASH_TEST" when grannysInaccessible || !APAreaStateManager.FullGameUnlocked:
