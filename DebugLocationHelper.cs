@@ -7277,7 +7277,7 @@ namespace YellowTaxiAP
             { "13_03_00149", "Observing - Coin Near Gear on Wall #1" },
             { "13_03_00148", "Observing - Coin Near Gear on Wall #2" },
             { "13_03_00147", "Observing - Coin Near Gear on Wall #3" },
-            { "13_01_00000", "Observing - Gear" },
+            { "13_01_00000", "Observing - Gear - On Outer Castle Wall" },
             { "13_03_00145", "Observing - Coin Near Gear on Wall #4" },
             { "13_03_00144", "Observing - Coin Near Gear on Wall #5" },
             { "13_03_00143", "Observing - Coin Near Gear on Wall #6" },
@@ -12117,7 +12117,7 @@ namespace YellowTaxiAP
                 GetDescription(nameof(TheGreenPlaceLowerFloors)),
                 [
                     new RegionConnection("The Green Place - Entrance Door", ObservingInsideTheWalls, ConnectionType.Subwarp),
-                    new RegionConnection(TheGreenPlaceSecretLibrary, "MoskHat"),
+                    new RegionConnection(TheGreenPlaceSecretLibrary, "MoskHat | X-2+X1+OOB+B2 | X2+OOB & X3/B1w"),
                     new RegionConnection(TheGreenPlaceMiddleFloors, "GP/J1"),
                     new RegionConnection(TheGreenPlaceGroundFloorLeftBookcase, "GP/J1 | X2+B2"),
                     new RegionConnection(TheGreenPlaceGroundFloorRightBookcases, "GP | X1+J1 | X-1+J2 | X1+X-2+B2 | X2+B1"),
