@@ -281,6 +281,9 @@ namespace YellowTaxiAP.Behaviours
                 case "mana drain":
                     newTrap = new EnergyDrainTrap();
                     break;
+                case "art":
+                    newTrap = new ArtTrap();
+                    break;
             }
 
             // I have no earthly idea why a null check didn't work here, but this does so whatever
@@ -1474,6 +1477,74 @@ namespace YellowTaxiAP.Behaviours
         public override void TrapActivate()
         {
             PlayerScript.instance.flipOWill_CooldownTimer = PlayerScript.instance.flipOWill_CooldownTimerLastResetValue = PlayerScript.instance.flipOWill_CooldownTimerRESET * 5;
+        }
+    }
+
+    public class ArtTrap : Trap
+    {
+        public override string Name => "Art Trap";
+
+        public override bool ExtraActivationRequirements =>
+            CameraGame.instance && !CameraGame.instance.genericIllustrationImage.enabled;
+
+        public Sprite CurrentSprite;
+
+        public override void TrapActivate()
+        {
+            var validSprites = new List<Sprite>();
+            var inputSprites = new List<Sprite>();
+            foreach (var assetMaster in FindObjectsByType<AssetMaster>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                if (assetMaster.name.Equals("Asset Master ALL LEVELS"))
+                {
+                    // If I don't separate these out, input textures are legit the majority
+                    foreach (var sprite in assetMaster.sprites)
+                    {
+                        if (sprite.name.StartsWith("SpriteInput_") || sprite.name.StartsWith("Gamepad") ||
+                            sprite.name.StartsWith("Switch_"))
+                        {
+                            inputSprites.Add(sprite);
+                        }
+                        else
+                        {
+                            validSprites.Add(sprite);
+                        }
+                    }
+                }
+                else
+                {
+                    validSprites.AddRange(assetMaster.sprites);
+                }
+            }
+
+            if (Colors.instance)
+            {
+                validSprites.AddRange(Colors.instance.portalTextures.Where(s => !s.texture.name.Equals("11TexturePortal_HUBDEMO")));
+                validSprites.Add(Colors.instance.grannyIslandPortalTextureAlt);
+            }
+
+            CameraGame.instance.genericIllustrationImage.preserveAspect = true;
+            var spriteIndex = Random.RandomRangeInt(0, validSprites.Count + 1);
+            CurrentSprite = CameraGame.instance.genericIllustrationImage.sprite = spriteIndex < validSprites.Count
+                ? validSprites[spriteIndex]
+                : inputSprites[Random.RandomRangeInt(0, inputSprites.Count)];
+            CameraGame.instance.genericIllustrationImage.enabled = true;
+            DurationSeconds = APTrapController.DefaultTrapDuration;
+        }
+
+        public override void TrapForcedUpdate()
+        {
+            if (CameraGame.instance && !CameraGame.instance.genericIllustrationImage.enabled)
+            {
+                CameraGame.instance.genericIllustrationImage.preserveAspect = true;
+                CameraGame.instance.genericIllustrationImage.sprite = CurrentSprite;
+                CameraGame.instance.genericIllustrationImage.enabled = true;
+            }
+        }
+
+        public override void TrapDeactivate()
+        {
+            CameraGame.ResetGenericIllustration();
         }
     }
 }
