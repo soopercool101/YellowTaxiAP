@@ -76,6 +76,24 @@ namespace YellowTaxiAP.Managers
             On.PersonPizzaKing.RewardPlayer += PersonPizzaKing_RewardPlayer;
 
             On.PersonParent.DropCoroutine += PersonParent_DropCoroutine;
+
+            On.DialogueScript.SpecialMethod_OnDialogueNext_RuinedObservatory_PropellerLook += DialogueScript_SpecialMethod_OnDialogueNext_RuinedObservatory_PropellerLook;
+        }
+
+        private void DialogueScript_SpecialMethod_OnDialogueNext_RuinedObservatory_PropellerLook(On.DialogueScript.orig_SpecialMethod_OnDialogueNext_RuinedObservatory_PropellerLook orig, DialogueScript self)
+        {
+            if (self.dialogueIndex > 2)
+            {
+                self.offsetRotational = new Vector3(-2.0f, 0.0f, -6.0f);
+                self.cameraXAngle = 10;
+                self.cameraYAngle = -60;
+                self.cameraCordsRelativeToPlayer = true;
+                self.ApplyCamera();
+            }
+            else
+            {
+                orig(self);
+            }
         }
 
         private IEnumerator PersonParent_DropCoroutine(On.PersonParent.orig_DropCoroutine orig, PersonParent self)
